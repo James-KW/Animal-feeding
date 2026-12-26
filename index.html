@@ -441,7 +441,7 @@
           <div><h2 id="dialogTitle">Add animal</h2><p id="dialogSubtitle"></p></div>
           <button class="close-button" id="closeDialogButton" type="button" aria-label="Close">×</button>
         </div>
-        <label class="field-label" for="animalName" data-i18n="animalNameLabel">Animal name</label>
+        <label class="field-label" for="animalName" data-i18n="animalNameLabel">Animal name (English)</label>
         <input class="input" id="animalName" name="animalName" maxlength="60" placeholder="e.g. Lemur" data-i18n-placeholder="animalPlaceholder" required>
         <label class="field-label" for="dailyLimit" data-i18n="dailyLimitLabel">Daily food limit (grams)</label>
         <input class="input" id="dailyLimit" name="dailyLimit" type="number" min="1" max="100000" step="1" placeholder="e.g. 700" data-i18n-placeholder="limitPlaceholder" required>
@@ -450,7 +450,7 @@
           <label class="field-label" for="foodRows" data-i18n="foodItems">Food items</label>
           <button class="button small" id="addFoodButton" type="button">＋ <span data-i18n="addItem">Add item</span></button>
         </div>
-        <p class="field-hint" data-i18n="foodTranslationsHint">Enter food names in English only. They are translated into Arabic, Bangla, and Hindi when you save.</p>
+        <p class="field-hint" data-i18n="foodTranslationsHint">Enter animal and food names in English only. They are translated into Arabic, Bangla, and Hindi when you save.</p>
         <div class="food-rows" id="foodRows"></div>
         <p class="field-hint" id="translationStatus" role="status" aria-live="polite" hidden></p>
         <div class="dialog-actions">

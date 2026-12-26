@@ -9,16 +9,16 @@ const languages = {
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
     syncError: "Could not connect to the shared database. Check the Firebase setup and try again.",
     vetNote: "Consult the responsible veterinarian before changing animal portions.",
-    animalNameLabel: "Animal name", animalPlaceholder: "e.g. Lemur", dailyLimitLabel: "Daily food limit (grams)",
+    animalNameLabel: "Animal name (English)", animalPlaceholder: "e.g. Lemur", dailyLimitLabel: "Daily food limit (grams)",
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
     loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
     signIn: "Sign in", signOut: "Sign out", showPassword: "Show", hidePassword: "Hide", sessionError: "The browser could not remember this admin sign-in.",
     edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
     addFood: "Add food item", foodName: "Food name", englishName: "English name", arabicName: "Arabic name", banglaName: "Bangla name", hindiName: "Hindi name",
-    foodTranslationsHint: "Enter food names in English only. They are translated into Arabic, Bangla, and Hindi when you save.",
-    translatingFoods: "Translating food names…", translationFailed: "Could not translate food names. Check the translation API setup and try again.",
-    translationSetupMissing: "Add the Google Translation API settings in Vercel before translating food names.", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
+    foodTranslationsHint: "Enter animal and food names in English only. They are translated into Arabic, Bangla, and Hindi when you save.",
+    translatingFoods: "Translating animal and food names…", translationFailed: "Could not translate names. Check the translation API setup and try again.",
+    translationSetupMissing: "Add the Google Translation API settings in Vercel before translating names.", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
     pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
@@ -39,16 +39,16 @@ const languages = {
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
     syncError: "শেয়ার করা ডেটাবেসে সংযোগ করা যায়নি। Firebase সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
     vetNote: "প্রাণীর খাবারের পরিমাণ পরিবর্তনের আগে দায়িত্বপ্রাপ্ত ভেটেরিনারিয়ানের পরামর্শ নিন।",
-    animalNameLabel: "প্রাণীর নাম", animalPlaceholder: "যেমন: Lemur", dailyLimitLabel: "দৈনিক খাবারের সীমা (গ্রাম)",
+    animalNameLabel: "প্রাণীর নাম (ইংরেজি)", animalPlaceholder: "যেমন: Lemur", dailyLimitLabel: "দৈনিক খাবারের সীমা (গ্রাম)",
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
     loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
     signIn: "লগইন", signOut: "লগআউট", showPassword: "দেখুন", hidePassword: "লুকান", sessionError: "এই ব্রাউজারে অ্যাডমিন লগইন মনে রাখা যায়নি।",
     edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", englishName: "ইংরেজি নাম", arabicName: "আরবি নাম", banglaName: "বাংলা নাম", hindiName: "হিন্দি নাম",
-    foodTranslationsHint: "শুধু ইংরেজিতে খাবারের নাম লিখুন। সেভ করলে আরবি, বাংলা ও হিন্দিতে অনুবাদ হবে।",
-    translatingFoods: "খাবারের নাম অনুবাদ হচ্ছে…", translationFailed: "খাবারের নাম অনুবাদ করা যায়নি। Translation API সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
-    translationSetupMissing: "খাবারের নাম অনুবাদের আগে Vercel-এ Google Translation API সেটআপ করুন।", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
+    foodTranslationsHint: "প্রাণী ও খাবারের নাম শুধু ইংরেজিতে লিখুন। সেভ করলে আরবি, বাংলা ও হিন্দিতে অনুবাদ হবে।",
+    translatingFoods: "প্রাণী ও খাবারের নাম অনুবাদ হচ্ছে…", translationFailed: "নাম অনুবাদ করা যায়নি। Translation API সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
+    translationSetupMissing: "নাম অনুবাদের আগে Vercel-এ Google Translation API সেটআপ করুন।", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
     pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
@@ -70,16 +70,16 @@ const languages = {
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
     syncError: "تعذر الاتصال بقاعدة البيانات المشتركة. تحقق من إعداد Firebase وحاول مرة أخرى.",
     vetNote: "استشر الطبيب البيطري المسؤول قبل تغيير حصص الطعام للحيوانات.",
-    animalNameLabel: "اسم الحيوان", animalPlaceholder: "مثال: ليمور", dailyLimitLabel: "الحد اليومي للطعام (غرام)",
+    animalNameLabel: "اسم الحيوان (بالإنجليزية)", animalPlaceholder: "مثال: ليمور", dailyLimitLabel: "الحد اليومي للطعام (غرام)",
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
     loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", showPassword: "إظهار", hidePassword: "إخفاء", sessionError: "تعذر حفظ جلسة دخول المسؤول في هذا المتصفح.",
     edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", englishName: "الاسم بالإنجليزية", arabicName: "الاسم بالعربية", banglaName: "الاسم بالبنگالية", hindiName: "الاسم بالهندية",
-    foodTranslationsHint: "أدخل أسماء الطعام بالإنجليزية فقط. ستُترجم إلى العربية والبنغالية والهندية عند الحفظ.",
-    translatingFoods: "جارٍ ترجمة أسماء الطعام…", translationFailed: "تعذرت ترجمة أسماء الطعام. تحقق من إعداد خدمة الترجمة وحاول مرة أخرى.",
-    translationSetupMissing: "أضف إعدادات Google Translation API في Vercel قبل ترجمة أسماء الطعام.", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
+    foodTranslationsHint: "أدخل أسماء الحيوانات والطعام بالإنجليزية فقط. ستُترجم إلى العربية والبنغالية والهندية عند الحفظ.",
+    translatingFoods: "جارٍ ترجمة أسماء الحيوانات والطعام…", translationFailed: "تعذرت ترجمة الأسماء. تحقق من إعداد خدمة الترجمة وحاول مرة أخرى.",
+    translationSetupMissing: "أضف إعدادات Google Translation API في Vercel قبل ترجمة الأسماء.", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
     pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
@@ -100,16 +100,16 @@ const languages = {
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
     syncError: "साझा डेटाबेस से कनेक्ट नहीं हो सका। Firebase सेटअप जाँचें और फिर प्रयास करें।",
     vetNote: "पशुओं की मात्रा बदलने से पहले जिम्मेदार पशु चिकित्सक से सलाह लें।",
-    animalNameLabel: "पशु का नाम", animalPlaceholder: "उदा. लेमूर", dailyLimitLabel: "दैनिक भोजन सीमा (ग्राम)",
+    animalNameLabel: "पशु का नाम (अंग्रेज़ी)", animalPlaceholder: "उदा. लेमूर", dailyLimitLabel: "दैनिक भोजन सीमा (ग्राम)",
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
     loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
     signIn: "साइन इन", signOut: "साइन आउट", showPassword: "दिखाएँ", hidePassword: "छिपाएँ", sessionError: "यह ब्राउज़र एडमिन साइन-इन याद नहीं रख सका।",
     edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", englishName: "अंग्रेज़ी नाम", arabicName: "अरबी नाम", banglaName: "बांग्ला नाम", hindiName: "हिंदी नाम",
-    foodTranslationsHint: "खाने के नाम केवल अंग्रेज़ी में भरें। सेव करने पर उनका अरबी, बांग्ला और हिंदी में अनुवाद होगा।",
-    translatingFoods: "खाद्य नामों का अनुवाद हो रहा है…", translationFailed: "खाद्य नामों का अनुवाद नहीं हो सका। Translation API सेटअप जाँचें और फिर प्रयास करें।",
-    translationSetupMissing: "खाद्य नामों का अनुवाद करने से पहले Vercel में Google Translation API सेटिंग जोड़ें।", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
+    foodTranslationsHint: "पशु और खाने के नाम केवल अंग्रेज़ी में भरें। सेव करने पर उनका अरबी, बांग्ला और हिंदी में अनुवाद होगा।",
+    translatingFoods: "पशु और खाद्य नामों का अनुवाद हो रहा है…", translationFailed: "नामों का अनुवाद नहीं हो सका। Translation API सेटअप जाँचें और फिर प्रयास करें।",
+    translationSetupMissing: "नामों का अनुवाद करने से पहले Vercel में Google Translation API सेटिंग जोड़ें।", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
     pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
@@ -158,6 +158,17 @@ function foodTranslations(item) {
 
 function localizeFoodName(item) {
   return foodTranslations(item)[language] || item.name;
+}
+
+function localizeAnimalName(animal) {
+  return animal.translations?.[language] || animal.name;
+}
+
+function hasTranslations(item) {
+  return Boolean(item.translations &&
+    FOOD_LANGUAGES.every(code =>
+      typeof item.translations[code] === "string" && item.translations[code].trim()
+    ));
 }
 
 const DAYS = [
@@ -216,6 +227,8 @@ let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
 let databaseReady = false;
+let scheduleLoaded = false;
+let translationMigrationStarted = false;
 let scheduleRef = null;
 let cloudSet = null;
 let auth = null;
@@ -332,6 +345,7 @@ function render() {
   }
   animalList.innerHTML = animals.map(animal => {
     const emoji = ANIMAL_EMOJI[animal.name.toLocaleLowerCase()] || "🐾";
+    const localizedAnimalName = localizeAnimalName(animal);
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
           const foodName = localizeFoodName(item);
@@ -341,7 +355,7 @@ function render() {
     return `<article class="animal-card">
       <div class="animal-top">
         <div class="animal-name-wrap"><div class="animal-avatar" aria-hidden="true">${emoji}</div>
-          <div><h4 class="animal-name">${escapeHtml(animal.name)}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
+          <div><h4 class="animal-name">${escapeHtml(localizedAnimalName)}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
         </div>
         <div class="animal-name-wrap"><span class="animal-limit">${t("limitLabel")} ${formatNumber(animal.limit)} ${messages.grams}</span>
           ${isAdmin ? `<div class="card-actions">
@@ -416,6 +430,44 @@ async function translateFoodNames(names) {
   return translations;
 }
 
+async function translateExistingNames() {
+  if (!isAdmin || !scheduleLoaded || translationMigrationStarted) return;
+  const missingNames = [...new Set(schedule.flatMap(day => day.animals.flatMap(animal => [
+    ...(!hasTranslations(animal) ? [animal.name.trim()] : []),
+    ...animal.items
+      .filter(item => !hasTranslations(item) && !foodTranslationsForName(item.name))
+      .map(item => item.name.trim())
+  ])).filter(Boolean))];
+  if (!missingNames.length) return;
+
+  translationMigrationStarted = true;
+  try {
+    const translated = await translateFoodNames(missingNames);
+    const byName = new Map(translated.map(entry => [entry.source, entry.values]));
+    schedule = schedule.map(day => ({
+      ...day,
+      animals: day.animals.map(animal => ({
+        ...animal,
+        translations: hasTranslations(animal) ? animal.translations : byName.get(animal.name.trim()) || animal.translations,
+        items: animal.items.map(item => {
+          const translations = byName.get(item.name.trim());
+          return !hasTranslations(item) && !foodTranslationsForName(item.name) && translations
+            ? { ...item, translations }
+            : item;
+        })
+      }))
+    }));
+    await cloudSet(scheduleRef, schedule);
+    lastSyncedSchedule = clone(schedule);
+    render();
+  } catch (error) {
+    console.error("Could not translate existing animal and food names:", error);
+    schedule = clone(lastSyncedSchedule);
+    render();
+    showToast(error.status === 503 ? t("translationSetupMissing") : t("translationFailed"));
+  }
+}
+
 async function saveSchedule(message) {
   if (!isAdmin || !scheduleRef || !cloudSet) return;
   try {
@@ -447,7 +499,7 @@ animalList.addEventListener("click", event => {
   if (!isAdmin) return;
   const animal = schedule[selectedDay].animals.find(item => item.id === button.dataset.id);
   if (button.dataset.action === "edit" && animal) return openEditor(animal);
-  if (button.dataset.action === "delete" && animal && window.confirm(`${t("deleteConfirm")} “${animal.name}” — ${dayName(selectedDay)}?`)) {
+  if (button.dataset.action === "delete" && animal && window.confirm(`${t("deleteConfirm")} “${localizeAnimalName(animal)}” — ${dayName(selectedDay)}?`)) {
     schedule[selectedDay].animals = schedule[selectedDay].animals.filter(item => item.id !== animal.id);
     void saveSchedule(t("deleted"));
   }
@@ -509,9 +561,14 @@ animalForm.addEventListener("submit", async event => {
     };
   }).filter(item => item.enteredName && Number.isFinite(item.qty) && item.qty > 0);
 
-  const namesToTranslate = [...new Set(drafts
+  const animalNameUnchanged = Boolean(originalAnimal &&
+    name.toLocaleLowerCase() === String(originalAnimal.name || "").trim().toLocaleLowerCase());
+  const namesToTranslate = [...new Set([
+    ...(animalNameUnchanged && hasTranslations(originalAnimal) ? [] : [name]),
+    ...drafts
     .filter(item => !item.knownTranslations && !(item.unchanged && item.original?.translations))
-    .map(item => item.enteredName))];
+    .map(item => item.enteredName)
+  ])];
   const saveButton = $("saveButton");
   const translationStatus = $("translationStatus");
   saveButton.disabled = true;
@@ -523,6 +580,10 @@ animalForm.addEventListener("submit", async event => {
       translated = await translateFoodNames(namesToTranslate);
     }
     const translatedByName = new Map(translated.map(item => [item.source, item.values]));
+    const animalTranslations = animalNameUnchanged && hasTranslations(originalAnimal)
+      ? originalAnimal.translations
+      : translatedByName.get(name);
+    if (!animalTranslations) throw new Error("The animal name was not translated");
     const items = drafts.map(draft => {
       if (draft.unchanged && draft.original?.translations) {
         return { ...draft.original, qty: draft.qty, unit: draft.unit };
@@ -542,14 +603,14 @@ animalForm.addEventListener("submit", async event => {
     const dayAnimals = schedule[selectedDay].animals;
     if (editingAnimalId) {
       const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
-      if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, limit, items };
+      if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, translations: animalTranslations, limit, items };
     } else {
-      dayAnimals.push({ id: newId(), name, limit, items });
+      dayAnimals.push({ id: newId(), name, translations: animalTranslations, limit, items });
     }
     dialog.close();
     await saveSchedule(wasEditing ? t("saved") : t("added"));
   } catch (error) {
-    console.error("Could not translate food names:", error);
+    console.error("Could not translate animal and food names:", error);
     showToast(error.status === 503 ? t("translationSetupMissing") : t("translationFailed"));
   } finally {
     saveButton.disabled = false;
@@ -626,6 +687,7 @@ async function connectFirebase() {
       isAdmin = Boolean(user && user.email?.toLowerCase() === firebaseConfig.adminEmail.toLowerCase());
       if (user && !isAdmin) showToast(t("unauthorized"));
       updatePermissions();
+      void translateExistingNames();
     });
     databaseSdk.onValue(scheduleRef, snapshot => {
       const remoteSchedule = snapshot.val();
@@ -640,8 +702,10 @@ async function connectFirebase() {
         schedule = makeSchedule();
       }
       lastSyncedSchedule = clone(schedule);
+      scheduleLoaded = true;
       render();
       setSyncMessage("syncReady");
+      void translateExistingNames();
     }, error => {
       console.error("Could not read the shared feeding plan:", error);
       setSyncMessage("syncError", true);

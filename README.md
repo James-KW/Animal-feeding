@@ -14,16 +14,16 @@ The first admin edit creates the shared `feedingSchedule` data from the sample r
 
 Admin sessions use Firebase's browser-local persistence. The login form may remember the admin email on the device, but never stores the password. Built-in sample food names are prefilled from the bundled language list when edited.
 
-## Food names in multiple languages
+## Animal and food names in multiple languages
 
-Admins enter each custom food name in English only. When the admin saves, the app translates it into Arabic, Bangla, and Hindi and stores all four labels with the shared schedule. Existing custom names are translated when an admin edits and saves their routine. Built-in sample food names use the app's bundled translations.
+Admins enter animal and custom food names in English only. When the admin saves, the app translates them into Arabic, Bangla, and Hindi and stores all four labels with the shared schedule. Existing names are translated when an admin next signs in. Built-in sample food names use the app's bundled translations. Food quantities remain numeric and the unit label is localized to each device's selected language.
 
 Automatic translation uses Google Cloud Translation and requires a Vercel deployment; static hosting alone does not provide the server-side endpoint. Google Cloud may require billing, and charges depend on translation usage. Translated labels are cached in Firebase and are not translated again when devices view the plan.
 
 1. Enable the **Cloud Translation API** in the Google Cloud project and configure billing. Restrict the API key to the Cloud Translation API.
 2. In Vercel, open the app project **Settings → Environment Variables** and add `GOOGLE_TRANSLATE_API_KEY`, `FIREBASE_API_KEY`, and `FIREBASE_ADMIN_EMAIL`. Apply them to Production and Preview, then redeploy. Keep the translation key in Vercel only; never put it in client code or chat.
 
-The `/api/translate-foods` function verifies the Firebase ID token and configured admin email before contacting Google. It translates only new or changed custom names, and the API key remains server-side.
+The `/api/translate-foods` function verifies the Firebase ID token and configured admin email before contacting Google. It translates new or changed animal and food names, and the API key remains server-side.
 
 ## Local preview
 
