@@ -16,8 +16,9 @@ const languages = {
     signIn: "Sign in", signOut: "Sign out", showPassword: "Show", hidePassword: "Hide", sessionError: "The browser could not remember this admin sign-in.",
     edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
     addFood: "Add food item", foodName: "Food name", englishName: "English name", arabicName: "Arabic name", banglaName: "Bangla name", hindiName: "Hindi name",
-    foodTranslationsHint: "Enter this food name in all four languages once. Each device will show its selected language.",
-    foodTranslationsRequired: "Enter the food name in English, Arabic, Bangla, and Hindi.", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
+    foodTranslationsHint: "Enter food names in English only. They are translated into Arabic, Bangla, and Hindi when you save.",
+    translatingFoods: "Translating food names…", translationFailed: "Could not translate food names. Check the translation API setup and try again.",
+    translationSetupMissing: "Add the Google Translation API settings in Vercel before translating food names.", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
     pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
@@ -45,8 +46,9 @@ const languages = {
     signIn: "লগইন", signOut: "লগআউট", showPassword: "দেখুন", hidePassword: "লুকান", sessionError: "এই ব্রাউজারে অ্যাডমিন লগইন মনে রাখা যায়নি।",
     edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", englishName: "ইংরেজি নাম", arabicName: "আরবি নাম", banglaName: "বাংলা নাম", hindiName: "হিন্দি নাম",
-    foodTranslationsHint: "একবারই চার ভাষায় খাবারের নাম লিখুন। প্রতিটি ডিভাইসে নির্বাচিত ভাষার নাম দেখাবে।",
-    foodTranslationsRequired: "ইংরেজি, আরবি, বাংলা ও হিন্দিতে খাবারের নাম লিখুন।", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
+    foodTranslationsHint: "শুধু ইংরেজিতে খাবারের নাম লিখুন। সেভ করলে আরবি, বাংলা ও হিন্দিতে অনুবাদ হবে।",
+    translatingFoods: "খাবারের নাম অনুবাদ হচ্ছে…", translationFailed: "খাবারের নাম অনুবাদ করা যায়নি। Translation API সেটআপ পরীক্ষা করে আবার চেষ্টা করুন।",
+    translationSetupMissing: "খাবারের নাম অনুবাদের আগে Vercel-এ Google Translation API সেটআপ করুন।", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
     pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
@@ -75,8 +77,9 @@ const languages = {
     signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", showPassword: "إظهار", hidePassword: "إخفاء", sessionError: "تعذر حفظ جلسة دخول المسؤول في هذا المتصفح.",
     edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", englishName: "الاسم بالإنجليزية", arabicName: "الاسم بالعربية", banglaName: "الاسم بالبنگالية", hindiName: "الاسم بالهندية",
-    foodTranslationsHint: "أدخل اسم الطعام باللغات الأربع مرة واحدة. سيعرض كل جهاز اللغة التي اختارها.",
-    foodTranslationsRequired: "أدخل اسم الطعام بالإنجليزية والعربية والبنغالية والهندية.", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
+    foodTranslationsHint: "أدخل أسماء الطعام بالإنجليزية فقط. ستُترجم إلى العربية والبنغالية والهندية عند الحفظ.",
+    translatingFoods: "جارٍ ترجمة أسماء الطعام…", translationFailed: "تعذرت ترجمة أسماء الطعام. تحقق من إعداد خدمة الترجمة وحاول مرة أخرى.",
+    translationSetupMissing: "أضف إعدادات Google Translation API في Vercel قبل ترجمة أسماء الطعام.", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
     pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
@@ -104,8 +107,9 @@ const languages = {
     signIn: "साइन इन", signOut: "साइन आउट", showPassword: "दिखाएँ", hidePassword: "छिपाएँ", sessionError: "यह ब्राउज़र एडमिन साइन-इन याद नहीं रख सका।",
     edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", englishName: "अंग्रेज़ी नाम", arabicName: "अरबी नाम", banglaName: "बांग्ला नाम", hindiName: "हिंदी नाम",
-    foodTranslationsHint: "खाने का नाम चारों भाषाओं में एक बार भरें। हर डिवाइस चुनी हुई भाषा दिखाएगा।",
-    foodTranslationsRequired: "खाने का नाम अंग्रेज़ी, अरबी, बांग्ला और हिंदी में भरें।", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
+    foodTranslationsHint: "खाने के नाम केवल अंग्रेज़ी में भरें। सेव करने पर उनका अरबी, बांग्ला और हिंदी में अनुवाद होगा।",
+    translatingFoods: "खाद्य नामों का अनुवाद हो रहा है…", translationFailed: "खाद्य नामों का अनुवाद नहीं हो सका। Translation API सेटअप जाँचें और फिर प्रयास करें।",
+    translationSetupMissing: "खाद्य नामों का अनुवाद करने से पहले Vercel में Google Translation API सेटिंग जोड़ें।", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
     pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
@@ -138,6 +142,10 @@ function sampleFoodTranslations(name) {
   const key = findSampleFoodKey(name);
   if (!key) return null;
   return Object.fromEntries(FOOD_LANGUAGES.map(code => [code, languages[code].foodNames[key]]));
+}
+
+function foodTranslationsForName(name) {
+  return sampleFoodTranslations(name);
 }
 
 function foodTranslations(item) {
@@ -285,10 +293,8 @@ function setLanguage(nextLanguage) {
     $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
     foodRows.querySelectorAll(".food-row").forEach(row => {
       const quantity = row.querySelector(".food-qty-input");
-      row.querySelectorAll(".food-name-input").forEach(input => {
-        input.placeholder = t(input.dataset.placeholderKey);
-        input.setAttribute("aria-label", t(input.dataset.placeholderKey));
-      });
+      row.querySelector(".food-name").placeholder = t("englishName");
+      row.querySelector(".food-name").setAttribute("aria-label", t("englishName"));
       quantity.placeholder = t("quantity");
       quantity.setAttribute("aria-label", t("quantity"));
       row.querySelector(".food-unit").setAttribute("aria-label", t("unit"));
@@ -351,13 +357,7 @@ function addFoodRow(item = {}) {
   const row = document.createElement("div");
   row.className = "food-row";
   row.dataset.itemId = item.id || "";
-  const translations = foodTranslations(item);
-  row.innerHTML = `<div class="food-name-grid">
-      <input class="input food-name-input" data-language="en" data-placeholder-key="englishName" maxlength="60" placeholder="${t("englishName")}" aria-label="${t("englishName")}" value="${escapeHtml(translations.en)}">
-      <input class="input food-name-input" data-language="ar" data-placeholder-key="arabicName" maxlength="60" placeholder="${t("arabicName")}" aria-label="${t("arabicName")}" value="${escapeHtml(translations.ar)}" dir="rtl">
-      <input class="input food-name-input" data-language="bn" data-placeholder-key="banglaName" maxlength="60" placeholder="${t("banglaName")}" aria-label="${t("banglaName")}" value="${escapeHtml(translations.bn)}">
-      <input class="input food-name-input" data-language="hi" data-placeholder-key="hindiName" maxlength="60" placeholder="${t("hindiName")}" aria-label="${t("hindiName")}" value="${escapeHtml(translations.hi)}">
-    </div>
+  row.innerHTML = `<input class="input food-name" dir="ltr" maxlength="60" placeholder="${t("englishName")}" aria-label="${t("englishName")}" value="${escapeHtml(foodTranslations(item).en)}">
     <div class="food-details">
       <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
       <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option></select>
@@ -374,11 +374,46 @@ function openEditor(animal = null) {
   $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
   $("animalName").value = animal?.name || "";
   $("dailyLimit").value = animal?.limit ?? "";
+  $("translationStatus").hidden = true;
   $("saveButton").disabled = false;
   foodRows.replaceChildren();
   (animal?.items?.length ? animal.items : [{}]).forEach(addFoodRow);
   dialog.showModal();
   $("animalName").focus();
+}
+
+async function translateFoodNames(names) {
+  const token = await auth?.currentUser?.getIdToken();
+  if (!token) throw new Error("Admin sign-in is required to translate food names");
+
+  const translations = [];
+  for (let offset = 0; offset < names.length; offset += 40) {
+    const batch = names.slice(offset, offset + 40);
+    const response = await fetch("/api/translate-foods", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ items: batch })
+    });
+    if (!response.ok) {
+      const error = new Error(response.status === 503 ? "Translation service is not configured" : "Food name translation failed");
+      error.status = response.status;
+      throw error;
+    }
+
+    const result = await response.json();
+    if (!Array.isArray(result.translations) || result.translations.length !== batch.length ||
+        result.translations.some(entry =>
+          typeof entry.source !== "string" ||
+          !FOOD_LANGUAGES.every(code => typeof entry.values?.[code] === "string" && entry.values[code].trim())
+        )) {
+      throw new Error("Translation service returned invalid food translations");
+    }
+    translations.push(...result.translations);
+  }
+  return translations;
 }
 
 async function saveSchedule(message) {
@@ -435,7 +470,7 @@ $("togglePasswordButton").addEventListener("click", () => {
   $("togglePasswordButton").textContent = label;
   $("togglePasswordButton").setAttribute("aria-label", label);
 });
-animalForm.addEventListener("submit", event => {
+animalForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!isAdmin || !animalForm.reportValidity()) return;
   const name = $("animalName").value.trim();
@@ -445,19 +480,10 @@ animalForm.addEventListener("submit", event => {
     showToast(t("invalidAnimal"));
     return;
   }
-  const hasIncompleteTranslations = rows.some(row => {
-    const names = [...row.querySelectorAll(".food-name-input")].map(input => input.value.trim());
-    const quantity = row.querySelector(".food-qty-input").value;
-    return (names.some(Boolean) || quantity) && !names.every(Boolean);
-  });
-  if (hasIncompleteTranslations) {
-    showToast(t("foodTranslationsRequired"));
-    return;
-  }
   if (rows.some(row => {
-    const names = [...row.querySelectorAll(".food-name-input")].map(input => input.value.trim());
+    const foodName = row.querySelector(".food-name").value.trim();
     const quantity = row.querySelector(".food-qty-input").value;
-    return names.some(Boolean) && (!quantity || Number(quantity) <= 0);
+    return (foodName && (!quantity || Number(quantity) <= 0)) || (!foodName && quantity);
   })) {
     showToast(t("invalidFood"));
     return;
@@ -466,33 +492,69 @@ animalForm.addEventListener("submit", event => {
   const originalAnimal = editingAnimalId
     ? schedule[selectedDay].animals.find(animal => animal.id === editingAnimalId)
     : null;
-  const items = rows.map(row => {
-    const translations = Object.fromEntries([...row.querySelectorAll(".food-name-input")].map(input => [
-      input.dataset.language,
-      input.value.trim()
-    ]));
-    const englishName = translations.en;
-    if (!englishName) return null;
+  const drafts = rows.map(row => {
+    const enteredName = row.querySelector(".food-name").value.trim();
     const original = originalAnimal?.items.find(item => item.id === row.dataset.itemId);
+    const unchanged = Boolean(original &&
+      enteredName.toLocaleLowerCase() === String(original.name || "").trim().toLocaleLowerCase());
+    const knownTranslations = foodTranslationsForName(enteredName);
     return {
       id: original?.id || newId(),
-      name: englishName,
-      translations,
+      enteredName,
+      original,
+      unchanged,
+      knownTranslations,
       qty: Number(row.querySelector(".food-qty-input").value),
       unit: row.querySelector(".food-unit").value
     };
-  }).filter(item => item && Number.isFinite(item.qty) && item.qty > 0);
+  }).filter(item => item.enteredName && Number.isFinite(item.qty) && item.qty > 0);
 
-  const wasEditing = Boolean(editingAnimalId);
-  const dayAnimals = schedule[selectedDay].animals;
-  if (editingAnimalId) {
-    const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
-    if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, limit, items };
-  } else {
-    dayAnimals.push({ id: newId(), name, limit, items });
+  const namesToTranslate = [...new Set(drafts
+    .filter(item => !item.knownTranslations && !(item.unchanged && item.original?.translations))
+    .map(item => item.enteredName))];
+  const saveButton = $("saveButton");
+  const translationStatus = $("translationStatus");
+  saveButton.disabled = true;
+  try {
+    let translated = [];
+    if (namesToTranslate.length) {
+      translationStatus.textContent = t("translatingFoods");
+      translationStatus.hidden = false;
+      translated = await translateFoodNames(namesToTranslate);
+    }
+    const translatedByName = new Map(translated.map(item => [item.source, item.values]));
+    const items = drafts.map(draft => {
+      if (draft.unchanged && draft.original?.translations) {
+        return { ...draft.original, qty: draft.qty, unit: draft.unit };
+      }
+      const translations = draft.knownTranslations || translatedByName.get(draft.enteredName);
+      if (!translations) throw new Error("A food name was not translated");
+      return {
+        id: draft.id,
+        name: draft.enteredName,
+        translations,
+        qty: draft.qty,
+        unit: draft.unit
+      };
+    });
+
+    const wasEditing = Boolean(editingAnimalId);
+    const dayAnimals = schedule[selectedDay].animals;
+    if (editingAnimalId) {
+      const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
+      if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, limit, items };
+    } else {
+      dayAnimals.push({ id: newId(), name, limit, items });
+    }
+    dialog.close();
+    await saveSchedule(wasEditing ? t("saved") : t("added"));
+  } catch (error) {
+    console.error("Could not translate food names:", error);
+    showToast(error.status === 503 ? t("translationSetupMissing") : t("translationFailed"));
+  } finally {
+    saveButton.disabled = false;
+    translationStatus.hidden = true;
   }
-  dialog.close();
-  void saveSchedule(wasEditing ? t("saved") : t("added"));
 });
 
 $("authButton").addEventListener("click", async () => {
