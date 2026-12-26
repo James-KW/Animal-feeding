@@ -13,7 +13,8 @@ const languages = {
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
     loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
-    signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
+    signIn: "Sign in", signOut: "Sign out", showPassword: "Show", hidePassword: "Hide", sessionError: "The browser could not remember this admin sign-in.",
+    edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
     addFood: "Add food item", foodName: "Food name", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
     pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
@@ -39,7 +40,8 @@ const languages = {
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
     loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
-    signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
+    signIn: "লগইন", signOut: "লগআউট", showPassword: "দেখুন", hidePassword: "লুকান", sessionError: "এই ব্রাউজারে অ্যাডমিন লগইন মনে রাখা যায়নি।",
+    edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
     pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
@@ -66,7 +68,8 @@ const languages = {
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
     loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
-    signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
+    signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", showPassword: "إظهار", hidePassword: "إخفاء", sessionError: "تعذر حفظ جلسة دخول المسؤول في هذا المتصفح.",
+    edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
     pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
@@ -92,7 +95,8 @@ const languages = {
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
     loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
-    signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
+    signIn: "साइन इन", signOut: "साइन आउट", showPassword: "दिखाएँ", hidePassword: "छिपाएँ", sessionError: "यह ब्राउज़र एडमिन साइन-इन याद नहीं रख सका।",
+    edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
     pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
@@ -104,7 +108,31 @@ const languages = {
     dayShort: ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"],
     foodNames: { "আপেল": "सेब", "নাশপাতি": "नाशपाती", "বাঁশপাতা": "बाँस के पत्ते", "কলা": "केला", "সেদ্ধ ডিম": "उबला अंडा", "মিষ্টি আলু": "शकरकंद", "গাজর": "गाजर", "কুমড়ার বিচি": "कद्दू के बीज", "পেঁপে": "पपीता", "কাঠবাদাম": "बादाम", "শাকপাতা": "हरी पत्तेदार सब्ज़ियाँ", "লেটুস পাতা": "सलाद पत्ता", "ক্যাকটাস": "कैक्टस", "ডিম": "अंडा", "বিটরুট": "चुकंदर", "পাতা": "पत्ते", "আলু": "आलू", "শসা": "खीरा" }
   }
+
 };
+
+function findSampleFoodKey(name) {
+  const normalized = name.trim().toLocaleLowerCase();
+  if (!normalized) return null;
+  for (const [key, englishName] of Object.entries(languages.en.foodNames)) {
+    if (key.toLocaleLowerCase() === normalized || englishName.toLocaleLowerCase() === normalized) return key;
+    for (const messages of Object.values(languages)) {
+      const localizedName = messages.foodNames[key];
+      if (localizedName?.trim().toLocaleLowerCase() === normalized) return key;
+    }
+  }
+  return null;
+}
+
+function localizeFoodName(name) {
+  const key = findSampleFoodKey(name);
+  return key ? languages[language].foodNames[key] || name : name;
+}
+
+function canonicalFoodName(name) {
+  const key = findSampleFoodKey(name);
+  return key || name.trim();
+}
 
 const DAYS = [
   { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
@@ -231,6 +259,8 @@ function setLanguage(nextLanguage) {
   $("dateLabel").textContent = new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date());
   document.title = t("brand");
   $("languageSelect").setAttribute("aria-label", t("language"));
+  $("togglePasswordButton").textContent = t($("adminPassword").type === "password" ? "showPassword" : "hidePassword");
+  $("togglePasswordButton").setAttribute("aria-label", t($("adminPassword").type === "password" ? "showPassword" : "hidePassword"));
   if (dialog.open) {
     const animal = editingAnimalId && schedule[selectedDay].animals.find(item => item.id === editingAnimalId);
     $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
@@ -238,6 +268,7 @@ function setLanguage(nextLanguage) {
     foodRows.querySelectorAll(".food-row").forEach(row => {
       const name = row.querySelector(".food-name");
       const quantity = row.querySelector(".food-qty-input");
+      name.value = localizeFoodName(name.value);
       name.placeholder = t("foodName");
       name.setAttribute("aria-label", t("foodName"));
       quantity.placeholder = t("quantity");
@@ -301,7 +332,7 @@ function render() {
 function addFoodRow(item = {}) {
   const row = document.createElement("div");
   row.className = "food-row";
-  row.innerHTML = `<input class="input food-name" maxlength="60" placeholder="${t("foodName")}" aria-label="${t("foodName")}" value="${escapeHtml(item.name || "")}">
+  row.innerHTML = `<input class="input food-name" maxlength="60" placeholder="${t("foodName")}" aria-label="${t("foodName")}" value="${escapeHtml(localizeFoodName(item.name || ""))}">
     <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
     <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option></select>
     <button class="food-remove" type="button" aria-label="${t("removeItem")}">×</button>`;
@@ -369,6 +400,13 @@ $("closeDialogButton").addEventListener("click", () => dialog.close());
 $("cancelDialogButton").addEventListener("click", () => dialog.close());
 $("closeLoginButton").addEventListener("click", () => loginDialog.close());
 $("cancelLoginButton").addEventListener("click", () => loginDialog.close());
+$("togglePasswordButton").addEventListener("click", () => {
+  const password = $("adminPassword");
+  password.type = password.type === "password" ? "text" : "password";
+  const label = t(password.type === "password" ? "showPassword" : "hidePassword");
+  $("togglePasswordButton").textContent = label;
+  $("togglePasswordButton").setAttribute("aria-label", label);
+});
 animalForm.addEventListener("submit", event => {
   event.preventDefault();
   if (!isAdmin || !animalForm.reportValidity()) return;
@@ -377,7 +415,7 @@ animalForm.addEventListener("submit", event => {
   const rows = [...foodRows.querySelectorAll(".food-row")];
   const items = rows.map(row => ({
     id: newId(),
-    name: row.querySelector(".food-name").value.trim(),
+    name: canonicalFoodName(row.querySelector(".food-name").value),
     qty: Number(row.querySelector(".food-qty-input").value),
     unit: row.querySelector(".food-unit").value
   })).filter(item => item.name && Number.isFinite(item.qty) && item.qty > 0);
@@ -422,6 +460,11 @@ $("loginForm").addEventListener("submit", async event => {
   if (!databaseReady) return;
   try {
     await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
+    try {
+      localStorage.setItem("animal-feeding-admin-email", $("adminEmail").value.trim());
+    } catch (error) {
+      console.error("Could not remember the admin email:", error);
+    }
     loginDialog.close();
     $("loginForm").reset();
   } catch (error) {
@@ -454,6 +497,12 @@ async function connectFirebase() {
     auth = authSdk.getAuth(app);
     signIn = authSdk.signInWithEmailAndPassword;
     signOut = authSdk.signOut;
+    try {
+      await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
+    } catch (error) {
+      console.error("Could not enable persistent admin sign-in:", error);
+      showToast(t("sessionError"));
+    }
     scheduleRef = databaseSdk.ref(database, "feedingSchedule");
     cloudSet = databaseSdk.set;
     databaseReady = true;
@@ -491,4 +540,9 @@ async function connectFirebase() {
 }
 
 setLanguage(language);
+try {
+  $("adminEmail").value = localStorage.getItem("animal-feeding-admin-email") || "";
+} catch (error) {
+  console.error("Could not restore the admin email:", error);
+}
 void connectFirebase();
