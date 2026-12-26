@@ -12,17 +12,13 @@ A responsive weekly feeding planner with English, Arabic, Bangla, and Hindi inte
 
 The first admin edit creates the shared `feedingSchedule` data from the sample routines. Until Firebase is configured, the app shows sample data in read-only mode. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
 
-Admin sessions use Firebase's browser-local persistence. The login form may remember the admin email on the device, but never stores the password. Built-in sample food names display in the selected language while their saved values stay unchanged.
+Admin sessions use Firebase's browser-local persistence. The login form may remember the admin email on the device, but never stores the password. Built-in sample food names are prefilled from the bundled language list when edited.
 
-## Automatic translations for custom food names
+## Food names in multiple languages
 
-Custom food names are translated once when an admin adds or edits them, and the English, Arabic, Bangla, and Hindi labels are cached in the shared database. Existing custom food names are translated and cached the next time an admin signs in. Built-in sample food names continue to use the app's bundled translations.
+To keep food-name localization free and dependable, admins enter each food name in English, Arabic, Bangla, and Hindi once. The four labels are saved with the shared schedule, and every device displays the label matching its selected language. The app does not call a translation API or require translation API keys or billing.
 
-1. Enable the **Cloud Translation API** in the Google Cloud project linked to Firebase and enable billing. Translation is billed by text volume; cached labels are not translated again on each page view.
-2. Create an API key in Google Cloud Console and restrict it to the Cloud Translation API. Do not add it to app code or send it in chat.
-3. In Vercel, open the app project **Settings → Environment Variables** and add `GOOGLE_TRANSLATE_API_KEY` (the restricted key), `FIREBASE_API_KEY` (the public web app API key), and `FIREBASE_ADMIN_EMAIL` (the admin account email). Apply them to Production and Preview, then redeploy.
-
-The Vercel `/api/translate-foods` function checks the Firebase ID token and admin email before contacting Google. The translation key stays server-side. If translation is not configured, new custom food names are not saved until translation succeeds.
+Built-in sample food names are prefilled with the app's bundled translations. Existing custom items without translations can be completed by opening the animal's edit form and filling the missing language fields.
 
 ## Local preview
 
