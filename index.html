@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f1">
-  <title>প্রাণী খাদ্য রুটিন</title>
+  <link rel="icon" href="data:,">
+  <title>Animal Feeding Routine</title>
   <style>
     :root {
       color-scheme: light;
@@ -22,6 +23,7 @@
     }
 
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       background: var(--canvas);
@@ -64,6 +66,13 @@
       font-size: 13px;
       font-weight: 600;
     }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .language-select { min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: white; }
+    .sync-status { margin: 0 0 18px; padding: 12px 15px; border-radius: 11px; font-size: 12px; }
+    .sync-status.error { color: #8b382d; background: #fff0ed; }
+    .sync-status.connected { color: #315d42; background: #edf3e9; }
+    [dir="rtl"] .food-list, [dir="rtl"] .empty-food { margin-right: 54px; margin-left: 0; }
+    [dir="rtl"] .toast { right: auto; left: 20px; }
     .admin-dot { width: 8px; height: 8px; border-radius: 50%; background: #70a56b; }
     main { width: min(1140px, calc(100% - 40px)); margin: 0 auto; padding: 44px 0 56px; }
     .intro {
@@ -307,6 +316,8 @@
       .topbar { height: 66px; padding: 0 16px; }
       .brand-mark { width: 38px; height: 38px; }
       .admin-pill { padding: 7px 10px; font-size: 11px; }
+      .topbar-actions { gap: 6px; }
+      .language-select { min-height: 34px; padding: 5px; font-size: 11px; }
       .intro { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 20px; }
       .stats { gap: 8px; margin-bottom: 20px; }
       .stat { min-height: 83px; padding: 12px 10px; gap: 8px; }
@@ -321,6 +332,7 @@
       .day-body { padding: 18px 13px 20px; }
       .animal-card { padding: 14px 12px; }
       .food-list, .empty-food { margin-left: 0; }
+      [dir="rtl"] .food-list, [dir="rtl"] .empty-food { margin-right: 0; }
       .add-animal-mobile { display: inline-flex; }
       .note { margin-top: 14px; }
       .food-row { grid-template-columns: minmax(0, 1fr) 66px 70px 32px; gap: 5px; }
@@ -341,62 +353,67 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">🌿</div>
         <div>
-          <div class="brand-name">প্রাণী খাদ্য রুটিন</div>
-          <div class="brand-sub">সাপ্তাহিক ফিডিং প্ল্যান</div>
+          <div class="brand-name" data-i18n="brand">Animal Feeding Routine</div>
+          <div class="brand-sub" data-i18n="brandSub">Weekly feeding planner</div>
         </div>
       </div>
-      <div class="admin-pill"><span class="admin-dot" aria-hidden="true"></span> অ্যাডমিন মোড</div>
+      <div class="topbar-actions">
+        <select class="language-select" id="languageSelect" aria-label="Language" data-i18n-aria="language">
+          <option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option>
+        </select>
+        <button class="button small" id="authButton" type="button">Admin login</button>
+      </div>
     </header>
 
     <main>
       <section class="intro">
         <div>
-          <div class="eyebrow">ANIMAL CARE · WEEKLY PLANNER</div>
-          <h1>খাবারের রুটিন</h1>
-          <p class="subtitle">প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।</p>
+          <div class="eyebrow" data-i18n="eyebrow">ANIMAL CARE · WEEKLY PLANNER</div>
+          <h1 data-i18n="pageTitle">Feeding routine</h1>
+          <p class="subtitle" data-i18n="subtitle">Keep each day's food and portions organized in one place.</p>
         </div>
         <div class="date-label" id="dateLabel"></div>
       </section>
 
-      <section class="stats" aria-label="সাপ্তাহিক সারাংশ">
+      <section class="stats" aria-label="Weekly summary" data-i18n-aria="weeklySummary">
         <div class="stat">
           <div class="stat-icon" aria-hidden="true">🐾</div>
-          <div><div class="stat-value" id="animalStat">০</div><div class="stat-label">সাপ্তাহিক প্রাণী এন্ট্রি</div></div>
+          <div><div class="stat-value" id="animalStat">0</div><div class="stat-label" data-i18n="animalEntries">Weekly animal entries</div></div>
         </div>
         <div class="stat">
           <div class="stat-icon" aria-hidden="true">🥕</div>
-          <div><div class="stat-value" id="foodStat">০</div><div class="stat-label">খাবারের আইটেম</div></div>
+          <div><div class="stat-value" id="foodStat">0</div><div class="stat-label" data-i18n="foodItems">Food items</div></div>
         </div>
         <div class="stat">
           <div class="stat-icon" aria-hidden="true">📅</div>
-          <div><div class="stat-value">৭ দিন</div><div class="stat-label">সাপ্তাহিক রুটিন</div></div>
+          <div><div class="stat-value" id="weekStat">7 days</div><div class="stat-label" data-i18n="weeklyRoutine">Weekly routine</div></div>
         </div>
       </section>
 
       <section class="planner" aria-labelledby="plannerTitle">
         <div class="planner-head">
           <div>
-            <h2 id="plannerTitle">সাপ্তাহিক খাবারের তালিকা</h2>
-            <p>দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন</p>
+            <h2 id="plannerTitle" data-i18n="plannerTitle">Weekly feeding plan</h2>
+            <p data-i18n="plannerHint">Choose a day to see animals and food portions</p>
           </div>
-          <button class="button primary" id="addAnimalButton" type="button"><span aria-hidden="true">＋</span> প্রাণী যোগ করুন</button>
+          <button class="button primary" id="addAnimalButton" type="button"><span aria-hidden="true">＋</span><span data-i18n="addAnimal">Add animal</span></button>
         </div>
-        <div class="week-strip" id="weekStrip" role="tablist" aria-label="সপ্তাহের দিন"></div>
+        <div class="week-strip" id="weekStrip" role="tablist" aria-label="Days of the week" data-i18n-aria="daysOfWeek"></div>
         <div class="day-body">
           <div class="day-heading">
             <h3 id="selectedDayTitle"></h3>
             <span class="day-total" id="dayTotal"></span>
           </div>
           <div class="animal-list" id="animalList"></div>
-          <button class="button primary add-animal-mobile" id="addAnimalMobile" type="button">＋ প্রাণী যোগ করুন</button>
+          <button class="button primary add-animal-mobile" id="addAnimalMobile" type="button">＋ <span data-i18n="addAnimal">Add animal</span></button>
         </div>
       </section>
 
-      <aside class="note">
+      <aside class="note" id="syncNote">
         <span aria-hidden="true">ⓘ</span>
-        <div><strong>সংরক্ষণ:</strong> পরিবর্তনগুলো এই ব্রাউজার ও ডিভাইসেই সেভ হয়। একাধিক অ্যাডমিন বা ডিভাইসে একসাথে ব্যবহার করতে হলে পরে লগইন ও শেয়ার করা ডেটাবেস যুক্ত করতে হবে।</div>
+        <div><strong data-i18n="storageLabel">Shared database:</strong> <span id="syncMessage" data-i18n="syncLoading">Connecting to shared feeding plan…</span></div>
       </aside>
-      <div class="footer">প্রাণীর খাবারের পরিমাণ পরিবর্তনের আগে দায়িত্বপ্রাপ্ত ভেটেরিনারিয়ানের পরামর্শ নিন।</div>
+      <div class="footer" data-i18n="vetNote">Consult the responsible veterinarian before changing animal portions.</div>
     </main>
   </div>
 
@@ -404,249 +421,40 @@
     <form id="animalForm">
       <div class="dialog-content">
         <div class="dialog-head">
-          <div><h2 id="dialogTitle">প্রাণী যোগ করুন</h2><p id="dialogSubtitle">এই দিনের ফিডিং রুটিন তৈরি করুন</p></div>
-          <button class="close-button" id="closeDialogButton" type="button" aria-label="বন্ধ করুন">×</button>
+          <div><h2 id="dialogTitle">Add animal</h2><p id="dialogSubtitle"></p></div>
+          <button class="close-button" id="closeDialogButton" type="button" aria-label="Close">×</button>
         </div>
-        <label class="field-label" for="animalName">প্রাণীর নাম</label>
-        <input class="input" id="animalName" name="animalName" maxlength="60" placeholder="যেমন: Lemur" required>
-        <label class="field-label" for="dailyLimit">দৈনিক খাবারের সীমা (গ্রাম)</label>
-        <input class="input" id="dailyLimit" name="dailyLimit" type="number" min="1" max="100000" step="1" placeholder="যেমন: 700" required>
-        <p class="field-hint">এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।</p>
+        <label class="field-label" for="animalName" data-i18n="animalNameLabel">Animal name</label>
+        <input class="input" id="animalName" name="animalName" maxlength="60" placeholder="e.g. Lemur" data-i18n-placeholder="animalPlaceholder" required>
+        <label class="field-label" for="dailyLimit" data-i18n="dailyLimitLabel">Daily food limit (grams)</label>
+        <input class="input" id="dailyLimit" name="dailyLimit" type="number" min="1" max="100000" step="1" placeholder="e.g. 700" data-i18n-placeholder="limitPlaceholder" required>
+        <p class="field-hint" data-i18n="limitHint">The total daily limit set for this animal.</p>
         <div class="food-editor-head">
-          <label class="field-label" for="foodRows">খাবারের আইটেম</label>
-          <button class="button small" id="addFoodButton" type="button">＋ আইটেম যোগ করুন</button>
+          <label class="field-label" for="foodRows" data-i18n="foodItems">Food items</label>
+          <button class="button small" id="addFoodButton" type="button">＋ <span data-i18n="addItem">Add item</span></button>
         </div>
         <div class="food-rows" id="foodRows"></div>
         <div class="dialog-actions">
-          <button class="button" id="cancelDialogButton" type="button">বাতিল</button>
-          <button class="button primary" type="submit">সেভ করুন</button>
+          <button class="button" id="cancelDialogButton" type="button" data-i18n="cancel">Cancel</button>
+          <button class="button primary" id="saveButton" type="submit" data-i18n="save">Save</button>
         </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="loginDialog" aria-labelledby="loginTitle">
+    <form id="loginForm">
+      <div class="dialog-content">
+        <div class="dialog-head"><div><h2 id="loginTitle" data-i18n="adminLogin">Admin login</h2><p data-i18n="loginHint">Sign in with the admin account configured for this app.</p></div><button class="close-button" id="closeLoginButton" type="button" aria-label="Close">×</button></div>
+        <label class="field-label" for="adminEmail" data-i18n="email">Email</label>
+        <input class="input" id="adminEmail" type="email" autocomplete="username" required>
+        <label class="field-label" for="adminPassword" data-i18n="password">Password</label>
+        <input class="input" id="adminPassword" type="password" autocomplete="current-password" required>
+        <div class="dialog-actions"><button class="button" id="cancelLoginButton" type="button" data-i18n="cancel">Cancel</button><button class="button primary" type="submit" data-i18n="signIn">Sign in</button></div>
       </div>
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const DAYS = [
-      { short: "সোম", full: "সোমবার" },
-      { short: "মঙ্গল", full: "মঙ্গলবার" },
-      { short: "বুধ", full: "বুধবার" },
-      { short: "বৃহস্পতি", full: "বৃহস্পতিবার" },
-      { short: "শুক্র", full: "শুক্রবার" },
-      { short: "শনি", full: "শনিবার" },
-      { short: "রবি", full: "রবিবার" }
-    ];
-    const ANIMAL_EMOJI = {
-      "red panda": "🐼", "capuchin": "🐒", "meerkat": "🦦",
-      "macaw": "🦜", "tortoise": "🐢", "lemur": "🐵", "chimpanzee": "🐵"
-    };
-    const STORAGE_KEY = "animal-feeding-weekly-plan-v1";
-    const demoSchedule = [
-      { animals: [{ name: "Red Panda", limit: 800, items: [{ name: "আপেল", qty: 200, unit: "g" }, { name: "নাশপাতি", qty: 150, unit: "g" }, { name: "বাঁশপাতা", qty: 100, unit: "g" }] }] },
-      { animals: [{ name: "Capuchin", limit: 650, items: [{ name: "কলা", qty: 2, unit: "pcs" }, { name: "সেদ্ধ ডিম", qty: 1, unit: "pcs" }, { name: "মিষ্টি আলু", qty: 150, unit: "g" }] }] },
-      { animals: [{ name: "Meerkat", limit: 500, items: [{ name: "সেদ্ধ ডিম", qty: 2, unit: "pcs" }, { name: "গাজর", qty: 100, unit: "g" }, { name: "কুমড়ার বিচি", qty: 20, unit: "g" }] }] },
-      { animals: [{ name: "Macaw", limit: 400, items: [{ name: "পেঁপে", qty: 120, unit: "g" }, { name: "কাঠবাদাম", qty: 5, unit: "pcs" }, { name: "শাকপাতা", qty: 80, unit: "g" }] }] },
-      { animals: [{ name: "Tortoise", limit: 700, items: [{ name: "লেটুস পাতা", qty: 200, unit: "g" }, { name: "ক্যাকটাস", qty: 150, unit: "g" }, { name: "গাজর", qty: 100, unit: "g" }] }] },
-      { animals: [{ name: "Lemur", limit: 700, items: [{ name: "ডিম", qty: 5, unit: "pcs" }, { name: "বিটরুট", qty: 100, unit: "g" }, { name: "পাতা", qty: 100, unit: "g" }, { name: "আলু", qty: 100, unit: "g" }] }] },
-      { animals: [{ name: "Chimpanzee", limit: 1200, items: [{ name: "কলা", qty: 2, unit: "pcs" }, { name: "পেঁপে", qty: 200, unit: "g" }, { name: "পাতা", qty: 150, unit: "g" }, { name: "শসা", qty: 100, unit: "g" }] }] }
-    ];
-
-    const clone = value => JSON.parse(JSON.stringify(value));
-    const newId = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    const makeSchedule = () => demoSchedule.map(day => ({
-      id: newId(),
-      animals: day.animals.map(animal => ({
-        id: newId(),
-        name: animal.name,
-        limit: animal.limit,
-        items: animal.items.map(item => ({ ...item, id: newId() }))
-      }))
-    }));
-    function loadSchedule() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (!saved) return makeSchedule();
-        const parsed = JSON.parse(saved);
-        if (!Array.isArray(parsed) || parsed.length !== 7 || parsed.some(day => !Array.isArray(day.animals))) {
-          throw new Error("Saved schedule has an invalid format");
-        }
-        return parsed;
-      } catch (error) {
-        console.error("Could not load the saved feeding plan:", error);
-        return makeSchedule();
-      }
-    }
-
-    let schedule = loadSchedule();
-    let selectedDay = (new Date().getDay() + 6) % 7;
-    let editingAnimalId = null;
-    let toastTimeout;
-
-    const weekStrip = document.getElementById("weekStrip");
-    const animalList = document.getElementById("animalList");
-    const dialog = document.getElementById("animalDialog");
-    const foodRows = document.getElementById("foodRows");
-    const animalForm = document.getElementById("animalForm");
-    const dateLabel = document.getElementById("dateLabel");
-    const bnNumber = number => new Intl.NumberFormat("bn-BD").format(number);
-    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[char]);
-
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    function saveSchedule(message) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(schedule));
-        render();
-        showToast(message);
-      } catch (error) {
-        console.error("Could not save the feeding plan:", error);
-        showToast("পরিবর্তন সেভ করা যায়নি। ব্রাউজারের স্টোরেজ পরীক্ষা করুন।");
-      }
-    }
-
-    function render() {
-      weekStrip.innerHTML = DAYS.map((day, index) => {
-        const isToday = index === (new Date().getDay() + 6) % 7;
-        return `<button class="day-button${index === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${index === selectedDay}" data-day="${index}">
-          <span class="day-short">${day.short}</span><span class="day-count">${bnNumber(schedule[index].animals.length)} প্রাণী</span>
-        </button>`;
-      }).join("");
-
-      const allAnimals = schedule.flatMap(day => day.animals);
-      const allFoods = new Set(allAnimals.flatMap(animal => animal.items.map(item => item.name.trim().toLocaleLowerCase()).filter(Boolean)));
-      document.getElementById("animalStat").textContent = bnNumber(allAnimals.length);
-      document.getElementById("foodStat").textContent = bnNumber(allFoods.size);
-
-      const animals = schedule[selectedDay].animals;
-      document.getElementById("selectedDayTitle").textContent = `${DAYS[selectedDay].full} · ${bnNumber(animals.length)}টি প্রাণী`;
-      document.getElementById("dayTotal").textContent = animals.length ? "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা" : "";
-      if (!animals.length) {
-        animalList.innerHTML = `<div class="empty-state"><span aria-hidden="true">🪹</span><p>এই দিনের জন্য এখনো কোনো রুটিন নেই।</p><button class="button primary" type="button" data-action="add">＋ প্রাণী যোগ করুন</button></div>`;
-        return;
-      }
-      animalList.innerHTML = animals.map(animal => {
-        const emoji = ANIMAL_EMOJI[animal.name.toLocaleLowerCase()] || "🐾";
-        const foods = animal.items.length
-          ? `<div class="food-list">${animal.items.map(item => `<span class="food-chip">${escapeHtml(item.name)} <span class="food-qty">${bnNumber(item.qty)} ${item.unit === "g" ? "গ্রাম" : "টি"}</span></span>`).join("")}</div>`
-          : `<div class="empty-food">এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।</div>`;
-        return `<article class="animal-card">
-          <div class="animal-top">
-            <div class="animal-name-wrap">
-              <div class="animal-avatar" aria-hidden="true">${emoji}</div>
-              <div><h4 class="animal-name">${escapeHtml(animal.name)}</h4><div class="animal-meta">${DAYS[selectedDay].full}র খাবারের রুটিন</div></div>
-            </div>
-            <div class="animal-name-wrap">
-              <span class="animal-limit">সীমা ${bnNumber(animal.limit)} গ্রাম</span>
-              <div class="card-actions">
-                <button class="icon-button" type="button" data-action="edit" data-id="${escapeHtml(animal.id)}" aria-label="${escapeHtml(animal.name)} সম্পাদনা">✎</button>
-                <button class="icon-button delete" type="button" data-action="delete" data-id="${escapeHtml(animal.id)}" aria-label="${escapeHtml(animal.name)} মুছুন">×</button>
-              </div>
-            </div>
-          </div>
-          ${foods}
-        </article>`;
-      }).join("");
-    }
-
-    function addFoodRow(item = {}) {
-      const row = document.createElement("div");
-      row.className = "food-row";
-      row.innerHTML = `<input class="input food-name" maxlength="60" placeholder="খাবারের নাম" aria-label="খাবারের নাম" value="${escapeHtml(item.name || "")}">
-        <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="পরিমাণ" aria-label="খাবারের পরিমাণ" value="${item.qty ?? ""}">
-        <select class="input food-unit" aria-label="পরিমাপের একক"><option value="g">গ্রাম</option><option value="pcs">টি</option></select>
-        <button class="food-remove" type="button" aria-label="আইটেম মুছুন">×</button>`;
-      row.querySelector(".food-unit").value = item.unit === "pcs" ? "pcs" : "g";
-      foodRows.append(row);
-    }
-
-    function openEditor(animal = null) {
-      editingAnimalId = animal?.id || null;
-      document.getElementById("dialogTitle").textContent = animal ? "রুটিন সম্পাদনা" : "প্রাণী যোগ করুন";
-      document.getElementById("dialogSubtitle").textContent = `${DAYS[selectedDay].full}র খাবারের তালিকা`;
-      document.getElementById("animalName").value = animal?.name || "";
-      document.getElementById("dailyLimit").value = animal?.limit ?? "";
-      foodRows.replaceChildren();
-      (animal?.items?.length ? animal.items : [{}]).forEach(addFoodRow);
-      dialog.showModal();
-      document.getElementById("animalName").focus();
-    }
-
-    weekStrip.addEventListener("click", event => {
-      const button = event.target.closest("[data-day]");
-      if (!button) return;
-      selectedDay = Number(button.dataset.day);
-      render();
-    });
-
-    document.getElementById("addAnimalButton").addEventListener("click", () => openEditor());
-    document.getElementById("addAnimalMobile").addEventListener("click", () => openEditor());
-    animalList.addEventListener("click", event => {
-      const button = event.target.closest("[data-action]");
-      if (!button) return;
-      const animal = schedule[selectedDay].animals.find(item => item.id === button.dataset.id);
-      if (button.dataset.action === "add") return openEditor();
-      if (button.dataset.action === "edit" && animal) return openEditor(animal);
-      if (button.dataset.action === "delete" && animal && window.confirm(`“${animal.name}” এর ${DAYS[selectedDay].full}র রুটিন মুছে ফেলবেন?`)) {
-        schedule[selectedDay].animals = schedule[selectedDay].animals.filter(item => item.id !== animal.id);
-        saveSchedule("রুটিন মুছে ফেলা হয়েছে।");
-      }
-    });
-
-    document.getElementById("addFoodButton").addEventListener("click", () => addFoodRow());
-    foodRows.addEventListener("click", event => {
-      if (event.target.matches(".food-remove")) {
-        event.target.closest(".food-row").remove();
-        if (!foodRows.children.length) addFoodRow();
-      }
-    });
-    document.getElementById("closeDialogButton").addEventListener("click", () => dialog.close());
-    document.getElementById("cancelDialogButton").addEventListener("click", () => dialog.close());
-
-    animalForm.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!animalForm.reportValidity()) return;
-      const name = document.getElementById("animalName").value.trim();
-      const limit = Number(document.getElementById("dailyLimit").value);
-      const items = [...foodRows.querySelectorAll(".food-row")].map(row => ({
-        id: newId(),
-        name: row.querySelector(".food-name").value.trim(),
-        qty: Number(row.querySelector(".food-qty-input").value),
-        unit: row.querySelector(".food-unit").value
-      })).filter(item => item.name && Number.isFinite(item.qty) && item.qty > 0);
-      if (!name || !Number.isInteger(limit) || limit < 1) {
-        showToast("প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।");
-        return;
-      }
-      if ([...foodRows.querySelectorAll(".food-row")].some(row => {
-        const foodName = row.querySelector(".food-name").value.trim();
-        const quantity = row.querySelector(".food-qty-input").value;
-        return (foodName && (!quantity || Number(quantity) <= 0)) || (!foodName && quantity);
-      })) {
-        showToast("প্রতিটি খাবারের নাম ও পরিমাণ সঠিকভাবে দিন।");
-        return;
-      }
-      const dayAnimals = schedule[selectedDay].animals;
-      if (editingAnimalId) {
-        const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
-        if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, limit, items };
-      } else {
-        dayAnimals.push({ id: newId(), name, limit, items });
-      }
-      dialog.close();
-      saveSchedule(editingAnimalId ? "রুটিন আপডেট করা হয়েছে।" : "নতুন প্রাণী যোগ করা হয়েছে।");
-    });
-
-    const dateOptions = { day: "numeric", month: "long", year: "numeric" };
-    dateLabel.textContent = new Intl.DateTimeFormat("bn-BD", dateOptions).format(new Date());
-    render();
-  </script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

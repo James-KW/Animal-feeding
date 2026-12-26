@@ -1,17 +1,19 @@
 # Animal Feeding Routine
 
-A responsive weekly feeding planner for keeping animal-specific food lists and daily quantity limits in one place. The app is a standalone `index.html` page with no build step or external dependencies.
+A responsive weekly feeding planner with English, Arabic, Bangla, and Hindi interfaces. English is the default; each device remembers its own language. Feeding plans are shared live through Firebase Realtime Database, and only the configured admin can change them.
 
-## Use
+## Firebase setup
 
-Open `index.html` in a browser. Choose a weekday to see its feeding plans, then use **প্রাণী যোগ করুন** to create a plan. Each plan can have a daily limit in grams and any number of food items, measured in grams or pieces. Use the edit and delete controls on a plan to maintain it.
+1. Create a Firebase project, add a Web app, and create a Realtime Database.
+2. Enable **Authentication → Email/Password** and create the admin user in **Authentication → Users**.
+3. In `app.js`, fill in `apiKey`, `authDomain`, `databaseURL`, `projectId`, and `appId` from the Firebase Web app settings. Set `adminEmail` to the exact email address of the admin account.
+4. In Firebase Realtime Database **Rules**, publish the contents of `database.rules.json` after replacing `admin@example.com` with the same admin email. The rules allow public reads so devices can view the plan, but only that authenticated email can write.
+5. Host the site over HTTPS (for example, GitHub Pages). All devices opening the site will receive database changes in real time. Use the language selector to change the language on each device.
 
-The page starts with sample routines for all seven days, including Saturday's Lemur example. Changes are saved in the browser's local storage and remain on that browser and device.
+The first admin edit creates the shared `feedingSchedule` data from the sample routines. Until Firebase is configured, the app shows sample data in read-only mode. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
 
-## Publish
+## Local preview
 
-To host it with GitHub Pages, open the repository's **Settings → Pages**, select the `main` branch and `/ (root)` as the publishing source, and save. GitHub Pages will publish the static site without a build step.
+Open `index.html` in a browser to preview the sample plan and language selector. Firebase modules are loaded from Google's CDN after Firebase configuration is added. For Firebase authentication and database access, serve the page from an HTTPS host or a local web server.
 
-## Data and access
-
-This starter version does not have user accounts, a shared database, or server-side backups. Local storage is specific to one browser/device, so it does not synchronize changes between multiple admins. Add authentication and a shared database before using it as a multi-user or production feeding record. Check animal-specific portions with a qualified veterinarian.
+Consult the responsible veterinarian before changing animal-specific portions.
