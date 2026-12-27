@@ -565,7 +565,7 @@ async function connectFirebase() {
       projectId: firebaseConfig.projectId,
       appId: firebaseConfig.appId
     });
-    const database = databaseSdk.getDatabase(app);
+    const database = databaseSdk.getDatabase(app, firebaseConfig.databaseURL);
     auth = authSdk.getAuth(app);
     signIn = authSdk.signInWithEmailAndPassword;
     signOut = authSdk.signOut;
