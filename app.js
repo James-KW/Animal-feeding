@@ -1,9 +1,9 @@
 const languages = {
   en: {
-    brand: "Animal Feeding Routine", brandSub: "Weekly feeding planner", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "ANIMAL CARE · WEEKLY PLANNER",
     pageTitle: "Feeding routine", subtitle: "Keep each day's food and portions organized in one place.",
     weeklySummary: "Weekly summary", animalEntries: "Weekly animal entries", foodItems: "Food items", weeklyRoutine: "Weekly routine", daysUnit: "days", language: "Language",
-    plannerTitle: "Weekly feeding plan", plannerHint: "Choose a day to see animals and food portions", addAnimal: "Add animal",
+    plannerTitle: "Weekly feeding plan", plannerHint: "Choose a feeding time and day to see animals and food portions", morning: "Morning", afternoon: "Afternoon", feedingTime: "Feeding time", addAnimal: "Add animal",
     daysOfWeek: "Days of the week", animals: "animals", animal: "animal", dailyLimit: "Daily limit", dailyLimitSummary: "Each animal has its own daily limit.", grams: "g",
     storageLabel: "Shared database:", syncLoading: "Connecting to shared feeding plan…", syncReady: "Live shared plan. Changes sync across devices.",
     syncDemo: "Firebase is not configured. Add your project settings to enable shared data and admin access.",
@@ -13,27 +13,31 @@ const languages = {
     limitPlaceholder: "e.g. 700", limitHint: "The total daily limit set for this animal.", addItem: "Add item",
     cancel: "Cancel", save: "Save", close: "Close", adminLogin: "Admin login",
     loginHint: "Sign in with the admin account configured for this app.", email: "Email", password: "Password",
-    signIn: "Sign in", signOut: "Sign out", showPassword: "Show", hidePassword: "Hide", sessionError: "The browser could not remember this admin sign-in.",
-    edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
-    addFood: "Add food item", foodName: "Food name", englishName: "English name", arabicName: "Arabic name", banglaName: "Bangla name", hindiName: "Hindi name",
-    foodTranslationsHint: "Enter this food name in all four languages once. Each device will show its selected language.",
-    foodTranslationsRequired: "Enter the food name in English, Arabic, Bangla, and Hindi.", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
-    pieces: "pcs", number: "No.", category: "Category", fruit: "Fruit", vegetable: "Vegetables", dryFruit: "Dry fruits", other: "Other",
-    routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
+    rememberLogin: "Keep me signed in on this device",
+    showPassword: "Show password", hidePassword: "Hide password",
+    signIn: "Sign in", signOut: "Sign out", edit: "Edit", delete: "Delete", noRoutine: "No routine has been added for this day yet.",
+    addFood: "Add food item", foodName: "Food name", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
+    pieces: "pcs", routineFor: "feeding routine", morningRoutine: "morning feeding routine", afternoonRoutine: "afternoon feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
     saved: "Routine updated.", added: "Animal added.", deleted: "Routine deleted.", loginError: "Admin sign-in failed. Check the email and password.",
     unauthorized: "This account does not have admin access.", firebaseError: "Firebase could not be initialized. Check the app configuration.",
+    translationError: "Some names could not be translated. The free translation service may be unavailable or rate-limited.",
     dayNames: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     dayShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber" }
+    animalNames: {
+      "red panda": "Red Panda", capuchin: "Capuchin", meerkat: "Meerkat", macaw: "Macaw",
+      tortoise: "Tortoise", lemur: "Lemur", chimpanzee: "Chimpanzee", squirrel: "Squirrel",
+      baboon: "Baboon", "baboon(small)": "Baboon (small)", "baboon (small)": "Baboon (small)", vervet: "Vervet"
+    },
+    foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber", "আম": "Mango", mango: "Mango", mangoes: "Mangoes" }
   },
   bn: {
-    brand: "প্রাণী খাদ্য রুটিন", brandSub: "সাপ্তাহিক ফিডিং প্ল্যান", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "প্রাণীর যত্ন · সাপ্তাহিক পরিকল্পনা",
     pageTitle: "খাবারের রুটিন", subtitle: "প্রতিদিনের খাবার ও পরিমাণ এক জায়গায় গুছিয়ে রাখুন।",
     weeklySummary: "সাপ্তাহিক সারাংশ", animalEntries: "সাপ্তাহিক প্রাণী এন্ট্রি", foodItems: "খাবারের আইটেম", weeklyRoutine: "সাপ্তাহিক রুটিন", daysUnit: "দিন", language: "ভাষা",
-    plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", addAnimal: "প্রাণী যোগ করুন",
+    plannerTitle: "সাপ্তাহিক খাবারের তালিকা", plannerHint: "খাবারের সময় ও দিন নির্বাচন করে প্রাণী ও খাবারের পরিমাণ দেখুন", morning: "সকাল", afternoon: "বিকাল", feedingTime: "খাবারের সময়", addAnimal: "প্রাণী যোগ করুন",
     daysOfWeek: "সপ্তাহের দিন", animals: "টি প্রাণী", animal: "টি প্রাণী", dailyLimit: "দৈনিক সীমা", dailyLimitSummary: "প্রতিটি প্রাণীর জন্য আলাদা দৈনিক সীমা নির্ধারিত।", grams: "গ্রাম",
     storageLabel: "শেয়ার করা ডেটাবেস:", syncLoading: "শেয়ার করা খাবারের তালিকার সাথে সংযোগ হচ্ছে…", syncReady: "লাইভ শেয়ার করা তালিকা। পরিবর্তন সব ডিভাইসে সিঙ্ক হবে।",
     syncDemo: "Firebase সেটআপ করা নেই। শেয়ার করা ডেটা ও অ্যাডমিন অ্যাক্সেস চালু করতে প্রজেক্ট সেটিংস যোগ করুন।",
@@ -43,28 +47,40 @@ const languages = {
     limitPlaceholder: "যেমন: 700", limitHint: "এটি প্রাণীটির জন্য নির্ধারিত দৈনিক মোট সীমা।", addItem: "আইটেম যোগ করুন",
     cancel: "বাতিল", save: "সেভ করুন", close: "বন্ধ করুন", adminLogin: "অ্যাডমিন লগইন",
     loginHint: "এই অ্যাপের জন্য নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", email: "ইমেইল", password: "পাসওয়ার্ড",
-    signIn: "লগইন", signOut: "লগআউট", showPassword: "দেখুন", hidePassword: "লুকান", sessionError: "এই ব্রাউজারে অ্যাডমিন লগইন মনে রাখা যায়নি।",
-    edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
-    addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", englishName: "ইংরেজি নাম", arabicName: "আরবি নাম", banglaName: "বাংলা নাম", hindiName: "হিন্দি নাম",
-    foodTranslationsHint: "একবারই চার ভাষায় খাবারের নাম লিখুন। প্রতিটি ডিভাইসে নির্বাচিত ভাষার নাম দেখাবে।",
-    foodTranslationsRequired: "ইংরেজি, আরবি, বাংলা ও হিন্দিতে খাবারের নাম লিখুন।", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
-    pieces: "টি", number: "সংখ্যা", category: "শ্রেণি", fruit: "ফল", vegetable: "সবজি", dryFruit: "শুকনো ফল", other: "অন্যান্য",
-    routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
+    rememberLogin: "এই ডিভাইসে লগইন রাখা",
+    showPassword: "পাসওয়ার্ড দেখান", hidePassword: "পাসওয়ার্ড লুকান",
+    signIn: "লগইন", signOut: "লগআউট", edit: "সম্পাদনা", delete: "মুছুন", noRoutine: "এই দিনের জন্য এখনো কোনো রুটিন নেই।",
+    addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
+    pieces: "টি", routineFor: "দিনের খাবারের রুটিন", morningRoutine: "সকালের খাবারের রুটিন", afternoonRoutine: "বিকালের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
     saved: "রুটিন আপডেট করা হয়েছে।", added: "নতুন প্রাণী যোগ করা হয়েছে।", deleted: "রুটিন মুছে ফেলা হয়েছে।",
     loginError: "অ্যাডমিন লগইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।", unauthorized: "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই।",
     firebaseError: "Firebase চালু করা যায়নি। অ্যাপের কনফিগারেশন পরীক্ষা করুন।",
+    translationError: "কিছু নাম অনুবাদ করা যায়নি। বিনামূল্যের অনুবাদ সেবা বন্ধ থাকতে পারে বা সীমা পূর্ণ হতে পারে।",
     dayNames: ["সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার", "রবিবার"],
     dayShort: ["সোম", "মঙ্গল", "বুধ", "বৃহস্পতি", "শুক্র", "শনি", "রবি"],
-    foodNames: { "আপেল": "আপেল", "নাশপাতি": "নাশপাতি", "বাঁশপাতা": "বাঁশপাতা", "কলা": "কলা", "সেদ্ধ ডিম": "সেদ্ধ ডিম", "মিষ্টি আলু": "মিষ্টি আলু", "গাজর": "গাজর", "কুমড়ার বিচি": "কুমড়ার বিচি", "পেঁপে": "পেঁপে", "কাঠবাদাম": "কাঠবাদাম", "শাকপাতা": "শাকপাতা", "লেটুস পাতা": "লেটুস পাতা", "ক্যাকটাস": "ক্যাকটাস", "ডিম": "ডিম", "বিটরুট": "বিটরুট", "পাতা": "পাতা", "আলু": "আলু", "শসা": "শসা" }
+    animalNames: {
+      "red panda": "লাল পান্ডা", capuchin: "কাপুচিন বানর", meerkat: "মিরক্যাট", macaw: "ম্যাকাও",
+      tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি",
+      baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর"
+    },
+    foodNames: {
+      "আপেল": "আপেল", "নাশপাতি": "নাশপাতি", "বাঁশপাতা": "বাঁশপাতা", "কলা": "কলা", "সেদ্ধ ডিম": "সেদ্ধ ডিম", "মিষ্টি আলু": "মিষ্টি আলু", "গাজর": "গাজর", "কুমড়ার বিচি": "কুমড়ার বিচি", "পেঁপে": "পেঁপে", "কাঠবাদাম": "কাঠবাদাম", "শাকপাতা": "শাকপাতা", "লেটুস পাতা": "লেটুস পাতা", "ক্যাকটাস": "ক্যাকটাস", "ডিম": "ডিম", "বিটরুট": "বিটরুট", "পাতা": "পাতা", "আলু": "আলু", "শসা": "শসা",
+      apple: "আপেল", pear: "নাশপাতি", "bamboo leaves": "বাঁশপাতা", banana: "কলা", "boiled egg": "সেদ্ধ ডিম",
+      "sweet potato": "মিষ্টি আলু", carrot: "গাজর", carrots: "গাজর", "pumpkin seeds": "কুমড়ার বিচি",
+      papaya: "পেঁপে", almonds: "কাঠবাদাম", "leafy greens": "শাকপাতা", lettuce: "লেটুস পাতা",
+      cactus: "ক্যাকটাস", egg: "ডিম", eggs: "ডিম", beetroot: "বিটরুট", beetroots: "বিটরুট",
+      leaf: "পাতা", leaves: "পাতা", potato: "আলু", cucumber: "শসা", kosa: "কোসা",
+      "আম": "আম", mango: "আম", mangoes: "আম"
+    }
   },
   ar: {
-    brand: "روتين إطعام الحيوانات", brandSub: "خطة إطعام أسبوعية", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "رعاية الحيوانات · مخطط أسبوعي",
     pageTitle: "روتين الإطعام", subtitle: "نظّم طعام كل يوم وكمياته في مكان واحد.",
     weeklySummary: "ملخص الأسبوع", animalEntries: "سجلات الحيوانات الأسبوعية", foodItems: "أصناف الطعام", weeklyRoutine: "الروتين الأسبوعي", daysUnit: "أيام", language: "اللغة",
-    plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر يوماً لعرض الحيوانات وكميات الطعام", addAnimal: "إضافة حيوان",
+    plannerTitle: "خطة الإطعام الأسبوعية", plannerHint: "اختر وقت الإطعام واليوم لعرض الحيوانات وكميات الطعام", morning: "الصباح", afternoon: "بعد الظهر", feedingTime: "وقت الإطعام", addAnimal: "إضافة حيوان",
     daysOfWeek: "أيام الأسبوع", animals: "حيوانات", animal: "حيوان", dailyLimit: "الحد اليومي", dailyLimitSummary: "لكل حيوان حد يومي خاص به.", grams: "غ",
     storageLabel: "قاعدة البيانات المشتركة:", syncLoading: "جارٍ الاتصال بخطة الإطعام المشتركة…", syncReady: "الخطة المشتركة مباشرة. تتم مزامنة التغييرات بين الأجهزة.",
     syncDemo: "لم يتم إعداد Firebase. أضف إعدادات المشروع لتفعيل البيانات المشتركة ووصول المسؤول.",
@@ -74,27 +90,38 @@ const languages = {
     limitPlaceholder: "مثال: 700", limitHint: "إجمالي الحد اليومي المحدد لهذا الحيوان.", addItem: "إضافة صنف",
     cancel: "إلغاء", save: "حفظ", close: "إغلاق", adminLogin: "دخول المسؤول",
     loginHint: "سجّل الدخول بحساب المسؤول المُعدّ لهذا التطبيق.", email: "البريد الإلكتروني", password: "كلمة المرور",
-    signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", showPassword: "إظهار", hidePassword: "إخفاء", sessionError: "تعذر حفظ جلسة دخول المسؤول في هذا المتصفح.",
-    edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
-    addFood: "إضافة صنف طعام", foodName: "اسم الطعام", englishName: "الاسم بالإنجليزية", arabicName: "الاسم بالعربية", banglaName: "الاسم بالبنگالية", hindiName: "الاسم بالهندية",
-    foodTranslationsHint: "أدخل اسم الطعام باللغات الأربع مرة واحدة. سيعرض كل جهاز اللغة التي اختارها.",
-    foodTranslationsRequired: "أدخل اسم الطعام بالإنجليزية والعربية والبنغالية والهندية.", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
-    pieces: "قطعة", number: "عدد", category: "الفئة", fruit: "فاكهة", vegetable: "خضروات", dryFruit: "فواكه مجففة", other: "أخرى",
-    routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
+    rememberLogin: "إبقائي مسجّل الدخول على هذا الجهاز",
+    showPassword: "إظهار كلمة المرور", hidePassword: "إخفاء كلمة المرور",
+    signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", edit: "تعديل", delete: "حذف", noRoutine: "لم تتم إضافة خطة لهذا اليوم بعد.",
+    addFood: "إضافة صنف طعام", foodName: "اسم الطعام", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
+    pieces: "قطعة", routineFor: "خطة إطعام", morningRoutine: "روتين الإطعام الصباحي", afternoonRoutine: "روتين الإطعام بعد الظهر", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
     saved: "تم تحديث الخطة.", added: "تمت إضافة الحيوان.", deleted: "تم حذف الخطة.", loginError: "فشل دخول المسؤول. تحقق من البريد وكلمة المرور.",
     unauthorized: "هذا الحساب غير مخوّل كمسؤول.", firebaseError: "تعذّر تشغيل Firebase. تحقق من إعدادات التطبيق.",
+    translationError: "تعذّرت ترجمة بعض الأسماء. قد تكون خدمة الترجمة المجانية غير متاحة أو تجاوزت حد الاستخدام.",
     dayNames: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
     dayShort: ["اثن", "ثلا", "أرب", "خمي", "جمع", "سبت", "أحد"],
-    foodNames: { "আপেল": "تفاح", "নাশপাতি": "كمثرى", "বাঁশপাতা": "أوراق الخيزران", "কলা": "موز", "সেদ্ধ ডিম": "بيض مسلوق", "মিষ্টি আলু": "بطاطا حلوة", "গাজর": "جزر", "কুমড়ার বিচি": "بذور اليقطين", "পেঁপে": "بابايا", "কাঠবাদাম": "لوز", "শাকপাতা": "خضروات ورقية", "লেটুস পাতা": "خس", "ক্যাকটাস": "صبار", "ডিম": "بيض", "বিটরুট": "شمندر", "পাতা": "أوراق", "আলু": "بطاطس", "শসা": "خيار" }
+    animalNames: {
+      "red panda": "الباندا الحمراء", capuchin: "قرد الكبوشي", meerkat: "ميركات", macaw: "ببغاء المكاو",
+      tortoise: "سلحفاة", lemur: "ليمور", chimpanzee: "شمبانزي", squirrel: "سنجاب",
+      baboon: "رباح", "baboon(small)": "رباح صغير", "baboon (small)": "رباح صغير", vervet: "قرد الفرفت"
+    },
+    foodNames: {
+      "আপেল": "تفاح", "নাশপাতি": "كمثرى", "বাঁশপাতা": "أوراق الخيزران", "কলা": "موز", "সেদ্ধ ডিম": "بيض مسلوق", "মিষ্টি আলু": "بطاطا حلوة", "গাজর": "جزر", "কুমড়ার বিচি": "بذور اليقطين", "পেঁপে": "بابايا", "কাঠবাদাম": "لوز", "শাকপাতা": "خضروات ورقية", "লেটুস পাতা": "خس", "ক্যাকটাস": "صبار", "ডিম": "بيض", "বিটরুট": "شمندر", "পাতা": "أوراق", "আলু": "بطاطس", "শসা": "خيار",
+      apple: "تفاح", pear: "كمثرى", "bamboo leaves": "أوراق الخيزران", banana: "موز", "boiled egg": "بيض مسلوق",
+      "sweet potato": "بطاطا حلوة", carrot: "جزر", carrots: "جزر", "pumpkin seeds": "بذور اليقطين",
+      papaya: "بابايا", almonds: "لوز", "leafy greens": "خضروات ورقية", lettuce: "خس", cactus: "صبار",
+      egg: "بيض", eggs: "بيض", beetroot: "شمندر", beetroots: "شمندر", leaf: "ورقة", leaves: "أوراق",
+      potato: "بطاطس", cucumber: "خيار", kosa: "كوسا", "আম": "مانجو", mango: "مانجو", mangoes: "مانجو"
+    }
   },
   hi: {
-    brand: "पशु आहार दिनचर्या", brandSub: "साप्ताहिक भोजन योजना", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
+    brand: "FEEDING ROUTINE", brandSub: "KUWAIT ZOO ANIMALS", eyebrow: "पशु देखभाल · साप्ताहिक योजनाकार",
     pageTitle: "भोजन दिनचर्या", subtitle: "हर दिन का भोजन और मात्रा एक ही जगह व्यवस्थित रखें।",
     weeklySummary: "साप्ताहिक सारांश", animalEntries: "साप्ताहिक पशु प्रविष्टियाँ", foodItems: "खाद्य सामग्री", weeklyRoutine: "साप्ताहिक दिनचर्या", daysUnit: "दिन", language: "भाषा",
-    plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए दिन चुनें", addAnimal: "पशु जोड़ें",
+    plannerTitle: "साप्ताहिक भोजन योजना", plannerHint: "पशु और भोजन की मात्रा देखने के लिए भोजन का समय और दिन चुनें", morning: "सुबह", afternoon: "दोपहर", feedingTime: "भोजन का समय", addAnimal: "पशु जोड़ें",
     daysOfWeek: "सप्ताह के दिन", animals: "पशु", animal: "पशु", dailyLimit: "दैनिक सीमा", dailyLimitSummary: "हर पशु की अपनी दैनिक सीमा है।", grams: "ग्रा",
     storageLabel: "साझा डेटाबेस:", syncLoading: "साझा भोजन योजना से जुड़ रहे हैं…", syncReady: "लाइव साझा योजना। बदलाव सभी डिवाइस पर सिंक होंगे।",
     syncDemo: "Firebase कॉन्फ़िगर नहीं है। साझा डेटा और एडमिन पहुँच के लिए प्रोजेक्ट सेटिंग जोड़ें।",
@@ -104,61 +131,56 @@ const languages = {
     limitPlaceholder: "उदा. 700", limitHint: "इस पशु के लिए निर्धारित कुल दैनिक सीमा।", addItem: "सामग्री जोड़ें",
     cancel: "रद्द करें", save: "सहेजें", close: "बंद करें", adminLogin: "एडमिन लॉगिन",
     loginHint: "इस ऐप के लिए कॉन्फ़िगर किए गए एडमिन खाते से साइन इन करें।", email: "ईमेल", password: "पासवर्ड",
-    signIn: "साइन इन", signOut: "साइन आउट", showPassword: "दिखाएँ", hidePassword: "छिपाएँ", sessionError: "यह ब्राउज़र एडमिन साइन-इन याद नहीं रख सका।",
-    edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
-    addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", englishName: "अंग्रेज़ी नाम", arabicName: "अरबी नाम", banglaName: "बांग्ला नाम", hindiName: "हिंदी नाम",
-    foodTranslationsHint: "खाने का नाम चारों भाषाओं में एक बार भरें। हर डिवाइस चुनी हुई भाषा दिखाएगा।",
-    foodTranslationsRequired: "खाने का नाम अंग्रेज़ी, अरबी, बांग्ला और हिंदी में भरें।", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
-    pieces: "पीस", number: "संख्या", category: "श्रेणी", fruit: "फल", vegetable: "सब्ज़ियाँ", dryFruit: "सूखे मेवे", other: "अन्य",
-    routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
+    rememberLogin: "इस डिवाइस पर मुझे साइन इन रखें",
+    showPassword: "पासवर्ड दिखाएँ", hidePassword: "पासवर्ड छिपाएँ",
+    signIn: "साइन इन", signOut: "साइन आउट", edit: "बदलें", delete: "हटाएँ", noRoutine: "इस दिन के लिए अभी कोई दिनचर्या नहीं है।",
+    addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
+    pieces: "पीस", routineFor: "का भोजन", morningRoutine: "सुबह की भोजन दिनचर्या", afternoonRoutine: "दोपहर की भोजन दिनचर्या", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
     saved: "दिनचर्या अपडेट हुई।", added: "पशु जोड़ा गया।", deleted: "दिनचर्या हटाई गई।", loginError: "एडमिन लॉगिन विफल। ईमेल और पासवर्ड जाँचें।",
     unauthorized: "इस खाते को एडमिन की अनुमति नहीं है।", firebaseError: "Firebase शुरू नहीं हो सका। ऐप कॉन्फ़िगरेशन जाँचें।",
+    translationError: "कुछ नामों का अनुवाद नहीं हो सका। मुफ़्त अनुवाद सेवा अनुपलब्ध हो सकती है या उसकी सीमा पूरी हो सकती है।",
     dayNames: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
     dayShort: ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"],
-    foodNames: { "আপেল": "सेब", "নাশপাতি": "नाशपाती", "বাঁশপাতা": "बाँस के पत्ते", "কলা": "केला", "সেদ্ধ ডিম": "उबला अंडा", "মিষ্টি আলু": "शकरकंद", "গাজর": "गाजर", "কুমড়ার বিচি": "कद्दू के बीज", "পেঁপে": "पपीता", "কাঠবাদাম": "बादाम", "শাকপাতা": "हरी पत्तेदार सब्ज़ियाँ", "লেটুস পাতা": "सलाद पत्ता", "ক্যাকটাস": "कैक्टस", "ডিম": "अंडा", "বিটরুট": "चुकंदर", "পাতা": "पत्ते", "আলু": "आलू", "শসা": "खीरा" }
-  }
-
-};
-
-function findSampleFoodKey(name) {
-  const normalized = name.trim().toLocaleLowerCase();
-  if (!normalized) return null;
-  for (const [key, englishName] of Object.entries(languages.en.foodNames)) {
-    if (key.toLocaleLowerCase() === normalized || englishName.toLocaleLowerCase() === normalized) return key;
-    for (const messages of Object.values(languages)) {
-      const localizedName = messages.foodNames[key];
-      if (localizedName?.trim().toLocaleLowerCase() === normalized) return key;
+    animalNames: {
+      "red panda": "लाल पांडा", capuchin: "कैपुचिन बंदर", meerkat: "मीरकैट", macaw: "मकाव",
+      tortoise: "कछुआ", lemur: "लीमर", chimpanzee: "चिंपैंज़ी", squirrel: "गिलहरी",
+      baboon: "बबून", "baboon(small)": "छोटा बबून", "baboon (small)": "छोटा बबून", vervet: "वर्वेट बंदर"
+    },
+    foodNames: {
+      "আপেল": "सेब", "নাশপাতি": "नाशपाती", "বাঁশপাতা": "बाँस के पत्ते", "কলা": "केला", "সেদ্ধ ডিম": "उबला अंडा", "মিষ্টি আলু": "शकरकंद", "গাজর": "गाजर", "কুমড়ার বিচি": "कद्दू के बीज", "পেঁপে": "पपीता", "কাঠবাদাম": "बादाम", "শাকপাতা": "हरी पत्तेदार सब्ज़ियाँ", "লেটুস পাতা": "सलाद पत्ता", "ক্যাকটাস": "कैक्टस", "ডিম": "अंडा", "বিটরুট": "चुकंदर", "পাতা": "पत्ते", "আলু": "आलू", "শসা": "खीरा",
+      apple: "सेब", pear: "नाशपाती", "bamboo leaves": "बाँस के पत्ते", banana: "केला", "boiled egg": "उबला अंडा",
+      "sweet potato": "शकरकंद", carrot: "गाजर", carrots: "गाजर", "pumpkin seeds": "कद्दू के बीज",
+      papaya: "पपीता", almonds: "बादाम", "leafy greens": "हरी पत्तेदार सब्ज़ियाँ", lettuce: "सलाद पत्ता",
+      cactus: "कैक्टस", egg: "अंडा", eggs: "अंडे", beetroot: "चुकंदर", beetroots: "चुकंदर",
+      leaf: "पत्ता", leaves: "पत्ते", potato: "आलू", cucumber: "खीरा", kosa: "कोसा",
+      "আম": "आम", mango: "आम", mangoes: "आम"
     }
   }
-  return null;
-}
-
-const FOOD_LANGUAGES = ["en", "ar", "bn", "hi"];
-
-function sampleFoodTranslations(name) {
-  const key = findSampleFoodKey(name);
-  if (!key) return null;
-  return Object.fromEntries(FOOD_LANGUAGES.map(code => [code, languages[code].foodNames[key]]));
-}
-
-function foodTranslations(item) {
-  const sampleTranslations = sampleFoodTranslations(item.name);
-  return Object.fromEntries(FOOD_LANGUAGES.map(code => [
-    code,
-    item.translations?.[code]?.trim() || sampleTranslations?.[code] || (code === "en" ? item.name || "" : "")
-  ]));
-}
-
-function localizeFoodName(item) {
-  return foodTranslations(item)[language] || item.name;
-}
+};
 
 const DAYS = [
   { index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }, { index: 5 }, { index: 6 }
 ];
+const normalizeTerm = value => String(value).trim().toLocaleLowerCase().replace(/\s+/g, " ");
+const sourceLanguage = value => {
+  if (/[\u0980-\u09ff]/u.test(value)) return "bn";
+  if (/[\u0600-\u06ff]/u.test(value)) return "ar";
+  if (/[\u0900-\u097f]/u.test(value)) return "hi";
+  return "en";
+};
+const localizedTerms = Object.fromEntries(Object.entries(languages).map(([code, messages]) => [
+  code,
+  Object.fromEntries(["animalNames", "foodNames"].map(group => [
+    group,
+    new Map(Object.entries(messages[group]).map(([source, translated]) => [normalizeTerm(source), translated]))
+  ]))
+]));
+const translatedNames = new Map();
+const translationAttempts = new Set();
+const translationKey = (target, value) => `${target}\u0000${normalizeTerm(value)}`;
 const ANIMAL_EMOJI = {
   "red panda": "🐼", "capuchin": "🐒", "meerkat": "🦦",
   "macaw": "🦜", "tortoise": "🐢", "lemur": "🐵", "chimpanzee": "🐵"
@@ -191,9 +213,18 @@ const makeSchedule = () => demoSchedule.map((day, dayIndex) => ({
     items: animal.items.map((item, itemIndex) => ({ ...item, id: `demo-food-${dayIndex}-${animalIndex}-${itemIndex}` }))
   }))
 }));
+const makeSchedules = () => {
+  const morning = makeSchedule();
+  return { morning, afternoon: clone(morning) };
+};
 const isValidSchedule = value => Array.isArray(value) && value.length === 7 &&
   value.every(day => day && Array.isArray(day.animals) &&
     day.animals.every(animal => animal && typeof animal.name === "string" && Array.isArray(animal.items)));
+const isValidSchedules = value => isValidSchedule(value) ||
+  Boolean(value && isValidSchedule(value.morning) && isValidSchedule(value.afternoon));
+const normalizeSchedules = value => isValidSchedule(value)
+  ? { morning: value, afternoon: clone(value) }
+  : { morning: value.morning, afternoon: value.afternoon };
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -205,33 +236,84 @@ try {
   console.error("Could not read the saved language preference:", error);
 }
 if (!languages[language]) language = "en";
-let schedule = makeSchedule();
-let lastSyncedSchedule = clone(schedule);
+let schedules = makeSchedules();
+let selectedMeal = "morning";
+let schedule = schedules[selectedMeal];
+let lastSyncedSchedule = clone(schedules);
 let selectedDay = (new Date().getDay() + 6) % 7;
 let editingAnimalId = null;
 let toastTimeout;
 let isAdmin = false;
+let isSaving = false;
 let databaseReady = false;
 let scheduleRef = null;
 let cloudSet = null;
 let auth = null;
 let signIn = null;
 let signOut = null;
+let setAuthPersistence = null;
+let localAuthPersistence = null;
+let sessionAuthPersistence = null;
 
 const $ = id => document.getElementById(id);
 const weekStrip = $("weekStrip");
+const mealSwitch = $("mealSwitch");
 const animalList = $("animalList");
 const dialog = $("animalDialog");
 const loginDialog = $("loginDialog");
 const foodRows = $("foodRows");
 const animalForm = $("animalForm");
+const passwordInput = $("adminPassword");
+const passwordToggle = $("togglePassword");
 const languageSelect = $("languageSelect");
 const t = key => languages[language][key];
-const locale = () => ({ en: "en-US", ar: "ar", bn: "bn-BD", hi: "hi-IN" })[language];
+const locale = () => ({ en: "en-US", ar: "ar-u-nu-arab", bn: "bn-BD", hi: "hi-IN-u-nu-deva" })[language];
 const formatNumber = number => new Intl.NumberFormat(locale()).format(number);
 const currentDay = () => (new Date().getDay() + 6) % 7;
 const dayName = index => languages[language].dayNames[index];
 const animalCountLabel = count => count === 1 ? languages[language].animal : languages[language].animals;
+const localizedTerm = (group, value, translations = {}) =>
+  translations?.[language] || translatedNames.get(translationKey(language, value)) ||
+  localizedTerms[language][group].get(normalizeTerm(value)) || value;
+
+function updateEditorName(input, group) {
+  const sourceName = input.dataset.sourceName || "";
+  const previousDisplay = input.dataset.displayName ?? sourceName;
+  if (input.value !== previousDisplay) return;
+  const displayName = localizedTerm(group, sourceName, JSON.parse(input.dataset.translations || "{}"));
+  input.value = displayName;
+  input.dataset.displayName = displayName;
+}
+
+function refreshEditorNames() {
+  if (!dialog.open) return;
+  updateEditorName($("animalName"), "animalNames");
+  foodRows.querySelectorAll(".food-name").forEach(input => updateEditorName(input, "foodNames"));
+}
+
+function editorNameValue(input) {
+  return input.value === input.dataset.displayName ? input.dataset.sourceName : input.value.trim();
+}
+
+function editorNameTranslations(input) {
+  return input.value === input.dataset.displayName ? JSON.parse(input.dataset.translations || "{}") : {};
+}
+
+function setPasswordVisibility(isVisible) {
+  passwordInput.type = isVisible ? "text" : "password";
+  passwordToggle.setAttribute("aria-label", t(isVisible ? "hidePassword" : "showPassword"));
+  passwordToggle.querySelector(".eye-open").hidden = isVisible;
+  passwordToggle.querySelector(".eye-closed").hidden = !isVisible;
+}
+
+async function offerBrowserPasswordSave() {
+  if (!("PasswordCredential" in window) || !navigator.credentials?.store) return;
+  try {
+    await navigator.credentials.store(new window.PasswordCredential($("loginForm")));
+  } catch (error) {
+    console.warn("The browser could not offer to save this sign-in:", error);
+  }
+}
 
 function showToast(message) {
   const toast = $("toast");
@@ -279,43 +361,41 @@ function setLanguage(nextLanguage) {
   });
   $("weekStat").textContent = `${formatNumber(7)} ${t("daysUnit")}`;
   $("dateLabel").textContent = new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  document.title = t("brand");
+  document.title = `${t("brand")} - ${t("brandSub")}`;
   $("languageSelect").setAttribute("aria-label", t("language"));
-  $("togglePasswordButton").textContent = t($("adminPassword").type === "password" ? "showPassword" : "hidePassword");
-  $("togglePasswordButton").setAttribute("aria-label", t($("adminPassword").type === "password" ? "showPassword" : "hidePassword"));
   if (dialog.open) {
     const animal = editingAnimalId && schedule[selectedDay].animals.find(item => item.id === editingAnimalId);
     $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
     $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
+    refreshEditorNames();
     foodRows.querySelectorAll(".food-row").forEach(row => {
+      const name = row.querySelector(".food-name");
       const quantity = row.querySelector(".food-qty-input");
-      row.querySelectorAll(".food-name-input").forEach(input => {
-        input.placeholder = t(input.dataset.placeholderKey);
-        input.setAttribute("aria-label", t(input.dataset.placeholderKey));
-      });
+      name.placeholder = t("foodName");
+      name.setAttribute("aria-label", t("foodName"));
       quantity.placeholder = t("quantity");
       quantity.setAttribute("aria-label", t("quantity"));
       row.querySelector(".food-unit").setAttribute("aria-label", t("unit"));
       row.querySelector(".food-unit").options[0].textContent = t("grams");
       row.querySelector(".food-unit").options[1].textContent = t("pieces");
-      row.querySelector(".food-unit").options[2].textContent = t("number");
-      const category = row.querySelector(".food-category");
-      category.setAttribute("aria-label", t("category"));
-      category.options[0].textContent = t("other");
-      category.options[1].textContent = t("fruit");
-      category.options[2].textContent = t("vegetable");
-      category.options[3].textContent = t("dryFruit");
       row.querySelector(".food-remove").setAttribute("aria-label", t("removeItem"));
     });
   }
   $("closeDialogButton").setAttribute("aria-label", t("close"));
   $("closeLoginButton").setAttribute("aria-label", t("close"));
+  passwordToggle.setAttribute("aria-label", t(passwordInput.type === "password" ? "showPassword" : "hidePassword"));
   updatePermissions();
   setSyncMessage(databaseReady ? "syncReady" : "syncDemo", !databaseReady);
 }
 
 function render() {
   const messages = languages[language];
+  void requestNameTranslations();
+  mealSwitch.querySelectorAll("[data-meal]").forEach(button => {
+    const active = button.dataset.meal === selectedMeal;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   weekStrip.innerHTML = DAYS.map((day, index) => {
     const isToday = index === currentDay();
     return `<button class="day-button${index === selectedDay ? " active" : ""}${isToday ? " today" : ""}" type="button" role="tab" aria-selected="${index === selectedDay}" data-day="${index}">
@@ -339,15 +419,14 @@ function render() {
     const emoji = ANIMAL_EMOJI[animal.name.toLocaleLowerCase()] || "🐾";
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
-          const foodName = localizeFoodName(item);
-          const unitLabel = item.unit === "g" ? messages.grams : item.unit === "pcs" ? messages.pieces : messages.number;
-          return `<span class="food-chip">${escapeHtml(foodName)} <span class="food-qty">${formatNumber(item.qty)} ${unitLabel}</span></span>`;
+          const foodName = localizedTerm("foodNames", item.name, item.translations);
+          return `<span class="food-chip"><span class="food-name">${escapeHtml(foodName)}</span><span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
         }).join("")}</div>`
       : `<div class="empty-food">${t("emptyFood")}</div>`;
     return `<article class="animal-card">
       <div class="animal-top">
         <div class="animal-name-wrap"><div class="animal-avatar" aria-hidden="true">${emoji}</div>
-          <div><h4 class="animal-name">${escapeHtml(animal.name)}</h4><div class="animal-meta">${dayName(selectedDay)} ${t("routineFor")}</div></div>
+          <div><h4 class="animal-name">${escapeHtml(localizedTerm("animalNames", animal.name, animal.translations))}</h4><div class="animal-meta">${dayName(selectedDay)} ${t(`${selectedMeal}Routine`)}</div></div>
         </div>
         <div class="animal-name-wrap"><span class="animal-limit">${t("limitLabel")} ${formatNumber(animal.limit)} ${messages.grams}</span>
           ${isAdmin ? `<div class="card-actions">
@@ -359,30 +438,122 @@ function render() {
   }).join("");
 }
 
+async function requestNameTranslations() {
+  const target = language;
+  const names = new Set();
+  for (const day of schedule) {
+    for (const animal of day.animals) {
+      if (animal.name && !animal.translations?.[target]) names.add(animal.name.trim());
+      for (const item of animal.items) {
+        if (item.name && !item.translations?.[target]) names.add(item.name.trim());
+      }
+    }
+  }
+  const groups = localizedTerms[target];
+  const missing = [...names].filter(name => {
+    if (!name) return false;
+    const key = translationKey(target, name);
+    if (translatedNames.has(key) || translationAttempts.has(key) ||
+        groups.animalNames.has(normalizeTerm(name)) || groups.foodNames.has(normalizeTerm(name)) ||
+        sourceLanguage(name) === target) return false;
+    translationAttempts.add(key);
+    return true;
+  });
+  if (!missing.length) return;
+
+  try {
+    for (let offset = 0; offset < missing.length; offset += 5) {
+      const texts = missing.slice(offset, offset + 5);
+      const response = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target, texts })
+      });
+      if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+      const result = await response.json();
+      if (!Array.isArray(result.translations) || result.translations.length !== texts.length ||
+          result.translations.some(text => typeof text !== "string")) {
+        throw new Error("Translation API returned an invalid response");
+      }
+      texts.forEach((text, index) => {
+        translatedNames.set(translationKey(target, text), result.translations[index]);
+      });
+    }
+    refreshEditorNames();
+    if (language === target) render();
+  } catch (error) {
+    console.error("Could not translate animal and food names:", error);
+    showToast(languages[target].translationError);
+  }
+}
+
+async function translateNamesForStorage(entries) {
+  const targets = Object.keys(languages);
+  const results = entries.map(entry => ({ translations: { ...entry.translations } }));
+  const pending = [];
+  const missingTargets = new Set();
+
+  entries.forEach((entry, index) => {
+    for (const target of targets) {
+      if (typeof results[index].translations[target] === "string" && results[index].translations[target].trim()) continue;
+      if (sourceLanguage(entry.name) === target) {
+        results[index].translations[target] = entry.name;
+        continue;
+      }
+      const known = localizedTerms[target][entry.group].get(normalizeTerm(entry.name)) ||
+        translatedNames.get(translationKey(target, entry.name));
+      if (known) {
+        results[index].translations[target] = known;
+        continue;
+      }
+      pending.push({ index, target, name: entry.name });
+      missingTargets.add(target);
+    }
+  });
+
+  if (!pending.length) return results.map(result => result.translations);
+  const names = [...new Set(pending.map(entry => entry.name))];
+  const translationsByName = new Map(names.map(name => [name, {}]));
+  for (let offset = 0; offset < names.length; offset += 5) {
+    const texts = names.slice(offset, offset + 5);
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ targets: [...missingTargets], texts })
+    });
+    if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+    const result = await response.json();
+    for (const target of missingTargets) {
+      const translations = result.translationsByTarget?.[target];
+      if (!Array.isArray(translations) || translations.length !== texts.length ||
+          translations.some(text => typeof text !== "string" || !text.trim())) {
+        throw new Error(`Translation API returned invalid ${target} translations`);
+      }
+      texts.forEach((name, index) => {
+        translationsByName.get(name)[target] = translations[index];
+      });
+    }
+  }
+
+  for (const entry of pending) {
+    results[entry.index].translations[entry.target] = translationsByName.get(entry.name)[entry.target];
+  }
+  return results.map(result => result.translations);
+}
+
 function addFoodRow(item = {}) {
   const row = document.createElement("div");
   row.className = "food-row";
-  row.dataset.itemId = item.id || "";
-  const translations = foodTranslations(item);
-  row.innerHTML = `<div class="food-name-grid">
-      <input class="input food-name-input" data-language="en" data-placeholder-key="englishName" maxlength="60" placeholder="${t("englishName")}" aria-label="${t("englishName")}" value="${escapeHtml(translations.en)}">
-      <input class="input food-name-input" data-language="ar" data-placeholder-key="arabicName" maxlength="60" placeholder="${t("arabicName")}" aria-label="${t("arabicName")}" value="${escapeHtml(translations.ar)}" dir="rtl">
-      <input class="input food-name-input" data-language="bn" data-placeholder-key="banglaName" maxlength="60" placeholder="${t("banglaName")}" aria-label="${t("banglaName")}" value="${escapeHtml(translations.bn)}">
-      <input class="input food-name-input" data-language="hi" data-placeholder-key="hindiName" maxlength="60" placeholder="${t("hindiName")}" aria-label="${t("hindiName")}" value="${escapeHtml(translations.hi)}">
-    </div>
-    <div class="food-details">
-      <select class="input food-category" aria-label="${t("category")}">
-        <option value="other">${t("other")}</option>
-        <option value="fruit">${t("fruit")}</option>
-        <option value="vegetable">${t("vegetable")}</option>
-        <option value="dryFruit">${t("dryFruit")}</option>
-      </select>
-      <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
-      <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option><option value="number">${t("number")}</option></select>
-      <button class="food-remove" type="button" aria-label="${t("removeItem")}">×</button>
-    </div>`;
-  row.querySelector(".food-category").value = ["fruit", "vegetable", "dryFruit"].includes(item.category) ? item.category : "other";
-  row.querySelector(".food-unit").value = ["pcs", "number"].includes(item.unit) ? item.unit : "g";
+  row.innerHTML = `<input class="input food-name" maxlength="60" placeholder="${t("foodName")}" aria-label="${t("foodName")}" value="${escapeHtml(item.name || "")}">
+    <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
+    <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option></select>
+    <button class="food-remove" type="button" aria-label="${t("removeItem")}">×</button>`;
+  const foodName = row.querySelector(".food-name");
+  foodName.dataset.sourceName = item.name || "";
+  foodName.dataset.displayName = item.name || "";
+  foodName.dataset.translations = JSON.stringify(item.translations || {});
+  updateEditorName(foodName, "foodNames");
+  row.querySelector(".food-unit").value = item.unit === "pcs" ? "pcs" : "g";
   foodRows.append(row);
 }
 
@@ -391,9 +562,13 @@ function openEditor(animal = null) {
   editingAnimalId = animal?.id || null;
   $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
   $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
-  $("animalName").value = animal?.name || "";
+  const animalName = $("animalName");
+  animalName.dataset.sourceName = animal?.name || "";
+  animalName.dataset.displayName = animal?.name || "";
+  animalName.dataset.translations = JSON.stringify(animal?.translations || {});
+  animalName.value = animal?.name || "";
+  updateEditorName(animalName, "animalNames");
   $("dailyLimit").value = animal?.limit ?? "";
-  $("saveButton").disabled = false;
   foodRows.replaceChildren();
   (animal?.items?.length ? animal.items : [{}]).forEach(addFoodRow);
   dialog.showModal();
@@ -403,18 +578,27 @@ function openEditor(animal = null) {
 async function saveSchedule(message) {
   if (!isAdmin || !scheduleRef || !cloudSet) return;
   try {
-    await cloudSet(scheduleRef, schedule);
-    lastSyncedSchedule = clone(schedule);
+    schedules[selectedMeal] = schedule;
+    await cloudSet(scheduleRef, schedules);
+    lastSyncedSchedule = clone(schedules);
     render();
     showToast(message);
   } catch (error) {
     console.error("Could not save the shared feeding plan:", error);
-    schedule = clone(lastSyncedSchedule);
+    schedules = clone(lastSyncedSchedule);
+    schedule = schedules[selectedMeal];
     render();
     showToast(t("saveError"));
   }
 }
 
+mealSwitch.addEventListener("click", event => {
+  const button = event.target.closest("[data-meal]");
+  if (!button || !schedules[button.dataset.meal]) return;
+  selectedMeal = button.dataset.meal;
+  schedule = schedules[selectedMeal];
+  render();
+});
 weekStrip.addEventListener("click", event => {
   const button = event.target.closest("[data-day]");
   if (!button) return;
@@ -445,74 +629,72 @@ foodRows.addEventListener("click", event => {
 });
 $("closeDialogButton").addEventListener("click", () => dialog.close());
 $("cancelDialogButton").addEventListener("click", () => dialog.close());
-$("closeLoginButton").addEventListener("click", () => loginDialog.close());
-$("cancelLoginButton").addEventListener("click", () => loginDialog.close());
-$("togglePasswordButton").addEventListener("click", () => {
-  const password = $("adminPassword");
-  password.type = password.type === "password" ? "text" : "password";
-  const label = t(password.type === "password" ? "showPassword" : "hidePassword");
-  $("togglePasswordButton").textContent = label;
-  $("togglePasswordButton").setAttribute("aria-label", label);
+$("closeLoginButton").addEventListener("click", () => {
+  setPasswordVisibility(false);
+  loginDialog.close();
 });
-animalForm.addEventListener("submit", event => {
+$("cancelLoginButton").addEventListener("click", () => {
+  setPasswordVisibility(false);
+  loginDialog.close();
+});
+passwordToggle.addEventListener("click", () => setPasswordVisibility(passwordInput.type === "password"));
+animalForm.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!isAdmin || !animalForm.reportValidity()) return;
-  const name = $("animalName").value.trim();
+  if (!isAdmin || isSaving || !animalForm.reportValidity()) return;
+  const animalNameInput = $("animalName");
+  const name = editorNameValue(animalNameInput);
   const limit = Number($("dailyLimit").value);
   const rows = [...foodRows.querySelectorAll(".food-row")];
+  const items = rows.map(row => {
+    const nameInput = row.querySelector(".food-name");
+    return {
+      id: newId(),
+      name: editorNameValue(nameInput),
+      translations: editorNameTranslations(nameInput),
+      qty: Number(row.querySelector(".food-qty-input").value),
+      unit: row.querySelector(".food-unit").value
+    };
+  }).filter(item => item.name && Number.isFinite(item.qty) && item.qty > 0);
   if (!name || !Number.isInteger(limit) || limit < 1) {
     showToast(t("invalidAnimal"));
     return;
   }
-  const hasIncompleteTranslations = rows.some(row => {
-    const names = [...row.querySelectorAll(".food-name-input")].map(input => input.value.trim());
-    const quantity = row.querySelector(".food-qty-input").value;
-    return (names.some(Boolean) || quantity) && !names.every(Boolean);
-  });
-  if (hasIncompleteTranslations) {
-    showToast(t("foodTranslationsRequired"));
-    return;
-  }
   if (rows.some(row => {
-    const names = [...row.querySelectorAll(".food-name-input")].map(input => input.value.trim());
+    const foodName = row.querySelector(".food-name").value.trim();
     const quantity = row.querySelector(".food-qty-input").value;
-    return names.some(Boolean) && (!quantity || Number(quantity) <= 0);
+    return (foodName && (!quantity || Number(quantity) <= 0)) || (!foodName && quantity);
   })) {
     showToast(t("invalidFood"));
     return;
   }
-
-  const originalAnimal = editingAnimalId
-    ? schedule[selectedDay].animals.find(animal => animal.id === editingAnimalId)
-    : null;
-  const items = rows.map(row => {
-    const translations = Object.fromEntries([...row.querySelectorAll(".food-name-input")].map(input => [
-      input.dataset.language,
-      input.value.trim()
-    ]));
-    const englishName = translations.en;
-    if (!englishName) return null;
-    const original = originalAnimal?.items.find(item => item.id === row.dataset.itemId);
-    return {
-      id: original?.id || newId(),
-      name: englishName,
-      translations,
-      qty: Number(row.querySelector(".food-qty-input").value),
-      unit: row.querySelector(".food-unit").value,
-      category: row.querySelector(".food-category").value
-    };
-  }).filter(item => item && Number.isFinite(item.qty) && item.qty > 0);
-
-  const wasEditing = Boolean(editingAnimalId);
-  const dayAnimals = schedule[selectedDay].animals;
-  if (editingAnimalId) {
-    const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
-    if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, limit, items };
-  } else {
-    dayAnimals.push({ id: newId(), name, limit, items });
+  isSaving = true;
+  $("saveButton").disabled = true;
+  try {
+    const translations = await translateNamesForStorage([
+      { name, group: "animalNames", translations: editorNameTranslations(animalNameInput) },
+      ...items.map(item => ({ name: item.name, group: "foodNames", translations: item.translations }))
+    ]);
+    const animalTranslations = translations[0];
+    items.forEach((item, index) => {
+      item.translations = translations[index + 1];
+    });
+    const wasEditing = Boolean(editingAnimalId);
+    const dayAnimals = schedule[selectedDay].animals;
+    if (editingAnimalId) {
+      const index = dayAnimals.findIndex(animal => animal.id === editingAnimalId);
+      if (index !== -1) dayAnimals[index] = { ...dayAnimals[index], name, translations: animalTranslations, limit, items };
+    } else {
+      dayAnimals.push({ id: newId(), name, translations: animalTranslations, limit, items });
+    }
+    dialog.close();
+    await saveSchedule(wasEditing ? t("saved") : t("added"));
+  } catch (error) {
+    console.error("Could not translate names before saving:", error);
+    showToast(t("translationError"));
+  } finally {
+    isSaving = false;
+    $("saveButton").disabled = false;
   }
-  dialog.close();
-  void saveSchedule(wasEditing ? t("saved") : t("added"));
 });
 
 $("authButton").addEventListener("click", async () => {
@@ -525,20 +707,25 @@ $("authButton").addEventListener("click", async () => {
     }
     return;
   }
-  if (databaseReady) loginDialog.showModal();
+  if (databaseReady) {
+    $("adminEmail").value = firebaseConfig.adminEmail;
+    loginDialog.showModal();
+  }
 });
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   if (!databaseReady) return;
   try {
+    await setAuthPersistence(
+      auth,
+      $("rememberLogin").checked ? localAuthPersistence : sessionAuthPersistence
+    );
     await signIn(auth, $("adminEmail").value.trim(), $("adminPassword").value);
-    try {
-      localStorage.setItem("animal-feeding-admin-email", $("adminEmail").value.trim());
-    } catch (error) {
-      console.error("Could not remember the admin email:", error);
-    }
+    await offerBrowserPasswordSave();
     loginDialog.close();
     $("loginForm").reset();
+    $("adminEmail").value = firebaseConfig.adminEmail;
+    setPasswordVisibility(false);
   } catch (error) {
     console.error("Admin sign-in failed:", error);
     showToast(t("loginError"));
@@ -565,16 +752,13 @@ async function connectFirebase() {
       projectId: firebaseConfig.projectId,
       appId: firebaseConfig.appId
     });
-    const database = databaseSdk.getDatabase(app, firebaseConfig.databaseURL);
+    const database = databaseSdk.getDatabase(app);
     auth = authSdk.getAuth(app);
     signIn = authSdk.signInWithEmailAndPassword;
     signOut = authSdk.signOut;
-    try {
-      await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
-    } catch (error) {
-      console.error("Could not enable persistent admin sign-in:", error);
-      showToast(t("sessionError"));
-    }
+    setAuthPersistence = authSdk.setPersistence;
+    localAuthPersistence = authSdk.browserLocalPersistence;
+    sessionAuthPersistence = authSdk.browserSessionPersistence;
     scheduleRef = databaseSdk.ref(database, "feedingSchedule");
     cloudSet = databaseSdk.set;
     databaseReady = true;
@@ -588,16 +772,17 @@ async function connectFirebase() {
     databaseSdk.onValue(scheduleRef, snapshot => {
       const remoteSchedule = snapshot.val();
       if (remoteSchedule !== null) {
-        if (!isValidSchedule(remoteSchedule)) {
+        if (!isValidSchedules(remoteSchedule)) {
           console.error("The shared feeding plan has an invalid format.");
           setSyncMessage("syncError", true);
           return;
         }
-        schedule = remoteSchedule;
+        schedules = normalizeSchedules(remoteSchedule);
       } else {
-        schedule = makeSchedule();
+        schedules = makeSchedules();
       }
-      lastSyncedSchedule = clone(schedule);
+      schedule = schedules[selectedMeal];
+      lastSyncedSchedule = clone(schedules);
       render();
       setSyncMessage("syncReady");
     }, error => {
@@ -612,9 +797,4 @@ async function connectFirebase() {
 }
 
 setLanguage(language);
-try {
-  $("adminEmail").value = localStorage.getItem("animal-feeding-admin-email") || "";
-} catch (error) {
-  console.error("Could not restore the admin email:", error);
-}
 void connectFirebase();
