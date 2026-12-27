@@ -18,7 +18,8 @@ const languages = {
     addFood: "Add food item", foodName: "Food name", englishName: "English name", arabicName: "Arabic name", banglaName: "Bangla name", hindiName: "Hindi name",
     foodTranslationsHint: "Enter this food name in all four languages once. Each device will show its selected language.",
     foodTranslationsRequired: "Enter the food name in English, Arabic, Bangla, and Hindi.", quantity: "Quantity", unit: "Unit", removeItem: "Remove item",
-    pieces: "pcs", routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
+    pieces: "pcs", number: "No.", category: "Category", fruit: "Fruit", vegetable: "Vegetables", dryFruit: "Dry fruits", other: "Other",
+    routineFor: "feeding routine", limitLabel: "Limit", emptyFood: "No food items have been added yet.",
     addTitle: "Add animal", editTitle: "Edit routine", createFor: "Create a feeding plan for", editFor: "Feeding plan for",
     deleteConfirm: "Delete the feeding routine for", saveError: "Could not save changes to the shared database.",
     invalidAnimal: "Enter an animal name and a valid daily limit.", invalidFood: "Enter a valid name and quantity for each food item.",
@@ -47,7 +48,8 @@ const languages = {
     addFood: "খাবারের আইটেম যোগ করুন", foodName: "খাবারের নাম", englishName: "ইংরেজি নাম", arabicName: "আরবি নাম", banglaName: "বাংলা নাম", hindiName: "হিন্দি নাম",
     foodTranslationsHint: "একবারই চার ভাষায় খাবারের নাম লিখুন। প্রতিটি ডিভাইসে নির্বাচিত ভাষার নাম দেখাবে।",
     foodTranslationsRequired: "ইংরেজি, আরবি, বাংলা ও হিন্দিতে খাবারের নাম লিখুন।", quantity: "পরিমাণ", unit: "একক", removeItem: "আইটেম মুছুন",
-    pieces: "টি", routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
+    pieces: "টি", number: "সংখ্যা", category: "শ্রেণি", fruit: "ফল", vegetable: "সবজি", dryFruit: "শুকনো ফল", other: "অন্যান্য",
+    routineFor: "দিনের খাবারের রুটিন", limitLabel: "সীমা", emptyFood: "এখনো কোনো খাবারের আইটেম যোগ করা হয়নি।",
     addTitle: "প্রাণী যোগ করুন", editTitle: "রুটিন সম্পাদনা", createFor: "এই দিনের খাবারের রুটিন তৈরি করুন:", editFor: "এই দিনের খাবারের তালিকা:",
     deleteConfirm: "এর খাবারের রুটিন মুছে ফেলবেন:", saveError: "শেয়ার করা ডেটাবেসে পরিবর্তন সেভ করা যায়নি।",
     invalidAnimal: "প্রাণীর নাম ও সঠিক দৈনিক সীমা দিন।", invalidFood: "প্রতিটি খাবারের সঠিক নাম ও পরিমাণ দিন.",
@@ -77,7 +79,8 @@ const languages = {
     addFood: "إضافة صنف طعام", foodName: "اسم الطعام", englishName: "الاسم بالإنجليزية", arabicName: "الاسم بالعربية", banglaName: "الاسم بالبنگالية", hindiName: "الاسم بالهندية",
     foodTranslationsHint: "أدخل اسم الطعام باللغات الأربع مرة واحدة. سيعرض كل جهاز اللغة التي اختارها.",
     foodTranslationsRequired: "أدخل اسم الطعام بالإنجليزية والعربية والبنغالية والهندية.", quantity: "الكمية", unit: "الوحدة", removeItem: "حذف الصنف",
-    pieces: "قطعة", routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
+    pieces: "قطعة", number: "عدد", category: "الفئة", fruit: "فاكهة", vegetable: "خضروات", dryFruit: "فواكه مجففة", other: "أخرى",
+    routineFor: "خطة إطعام", limitLabel: "الحد", emptyFood: "لم تتم إضافة أصناف طعام بعد.",
     addTitle: "إضافة حيوان", editTitle: "تعديل الخطة", createFor: "إنشاء خطة إطعام لهذا اليوم:", editFor: "خطة الإطعام لهذا اليوم:",
     deleteConfirm: "هل تريد حذف خطة الإطعام لـ", saveError: "تعذر حفظ التغييرات في قاعدة البيانات المشتركة.",
     invalidAnimal: "أدخل اسم الحيوان والحد اليومي الصحيح.", invalidFood: "أدخل اسماً وكمية صحيحين لكل صنف طعام.",
@@ -106,7 +109,8 @@ const languages = {
     addFood: "खाद्य सामग्री जोड़ें", foodName: "खाने का नाम", englishName: "अंग्रेज़ी नाम", arabicName: "अरबी नाम", banglaName: "बांग्ला नाम", hindiName: "हिंदी नाम",
     foodTranslationsHint: "खाने का नाम चारों भाषाओं में एक बार भरें। हर डिवाइस चुनी हुई भाषा दिखाएगा।",
     foodTranslationsRequired: "खाने का नाम अंग्रेज़ी, अरबी, बांग्ला और हिंदी में भरें।", quantity: "मात्रा", unit: "इकाई", removeItem: "सामग्री हटाएँ",
-    pieces: "पीस", routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
+    pieces: "पीस", number: "संख्या", category: "श्रेणी", fruit: "फल", vegetable: "सब्ज़ियाँ", dryFruit: "सूखे मेवे", other: "अन्य",
+    routineFor: "का भोजन", limitLabel: "सीमा", emptyFood: "अभी कोई खाद्य सामग्री नहीं जोड़ी गई है।",
     addTitle: "पशु जोड़ें", editTitle: "दिनचर्या बदलें", createFor: "इस दिन की भोजन योजना बनाएँ:", editFor: "इस दिन की भोजन योजना:",
     deleteConfirm: "की भोजन दिनचर्या हटाएँ:", saveError: "साझा डेटाबेस में बदलाव सहेजे नहीं जा सके।",
     invalidAnimal: "पशु का नाम और सही दैनिक सीमा दर्ज करें।", invalidFood: "हर खाद्य सामग्री का सही नाम और मात्रा दर्ज करें।",
@@ -294,6 +298,13 @@ function setLanguage(nextLanguage) {
       row.querySelector(".food-unit").setAttribute("aria-label", t("unit"));
       row.querySelector(".food-unit").options[0].textContent = t("grams");
       row.querySelector(".food-unit").options[1].textContent = t("pieces");
+      row.querySelector(".food-unit").options[2].textContent = t("number");
+      const category = row.querySelector(".food-category");
+      category.setAttribute("aria-label", t("category"));
+      category.options[0].textContent = t("other");
+      category.options[1].textContent = t("fruit");
+      category.options[2].textContent = t("vegetable");
+      category.options[3].textContent = t("dryFruit");
       row.querySelector(".food-remove").setAttribute("aria-label", t("removeItem"));
     });
   }
@@ -329,7 +340,8 @@ function render() {
     const foods = animal.items.length
       ? `<div class="food-list">${animal.items.map(item => {
           const foodName = localizeFoodName(item);
-          return `<span class="food-chip">${escapeHtml(foodName)} <span class="food-qty">${formatNumber(item.qty)} ${item.unit === "g" ? messages.grams : messages.pieces}</span></span>`;
+          const unitLabel = item.unit === "g" ? messages.grams : item.unit === "pcs" ? messages.pieces : messages.number;
+          return `<span class="food-chip">${escapeHtml(foodName)} <span class="food-qty">${formatNumber(item.qty)} ${unitLabel}</span></span>`;
         }).join("")}</div>`
       : `<div class="empty-food">${t("emptyFood")}</div>`;
     return `<article class="animal-card">
@@ -359,11 +371,18 @@ function addFoodRow(item = {}) {
       <input class="input food-name-input" data-language="hi" data-placeholder-key="hindiName" maxlength="60" placeholder="${t("hindiName")}" aria-label="${t("hindiName")}" value="${escapeHtml(translations.hi)}">
     </div>
     <div class="food-details">
+      <select class="input food-category" aria-label="${t("category")}">
+        <option value="other">${t("other")}</option>
+        <option value="fruit">${t("fruit")}</option>
+        <option value="vegetable">${t("vegetable")}</option>
+        <option value="dryFruit">${t("dryFruit")}</option>
+      </select>
       <input class="input food-qty-input" type="number" min="0.01" max="100000" step="any" placeholder="${t("quantity")}" aria-label="${t("quantity")}" value="${item.qty ?? ""}">
-      <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option></select>
+      <select class="input food-unit" aria-label="${t("unit")}"><option value="g">${t("grams")}</option><option value="pcs">${t("pieces")}</option><option value="number">${t("number")}</option></select>
       <button class="food-remove" type="button" aria-label="${t("removeItem")}">×</button>
     </div>`;
-  row.querySelector(".food-unit").value = item.unit === "pcs" ? "pcs" : "g";
+  row.querySelector(".food-category").value = ["fruit", "vegetable", "dryFruit"].includes(item.category) ? item.category : "other";
+  row.querySelector(".food-unit").value = ["pcs", "number"].includes(item.unit) ? item.unit : "g";
   foodRows.append(row);
 }
 
@@ -479,7 +498,8 @@ animalForm.addEventListener("submit", event => {
       name: englishName,
       translations,
       qty: Number(row.querySelector(".food-qty-input").value),
-      unit: row.querySelector(".food-unit").value
+      unit: row.querySelector(".food-unit").value,
+      category: row.querySelector(".food-category").value
     };
   }).filter(item => item && Number.isFinite(item.qty) && item.qty > 0);
 

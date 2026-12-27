@@ -14,6 +14,8 @@ The first admin edit creates the shared `feedingSchedule` data from the sample r
 
 Admin sessions use Firebase's browser-local persistence. The login form may remember the admin email on the device, but never stores the password. Built-in sample food names are prefilled from the bundled language list when edited.
 
+Custom food rows support a category (fruit, vegetables, dry fruits, or other), a numeric quantity, and the gram, piece, or number unit. Category and unit labels follow the selected app language.
+
 ## Food names in multiple languages
 
 To keep food-name localization free and dependable, admins enter each food name in English, Arabic, Bangla, and Hindi once. The four labels are saved with the shared schedule, and every device displays the label matching its selected language. The app does not call a translation API or require translation API keys or billing.
