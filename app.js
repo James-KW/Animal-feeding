@@ -291,6 +291,43 @@ function refreshEditorNames() {
   foodRows.querySelectorAll(".food-name").forEach(input => updateEditorName(input, "foodNames"));
 }
 
+async function refreshEditorNamesForLanguage() {
+  if (!dialog.open) return;
+  const target = language;
+  const inputs = [
+    [$("animalName"), "animalNames"],
+    ...[...foodRows.querySelectorAll(".food-name")].map(input => [input, "foodNames"])
+  ];
+  for (const [input, group] of inputs) {
+    const edited = input.value !== input.dataset.displayName;
+    const currentValue = input.value;
+    const sourceName = (edited ? input.value : input.dataset.sourceName || "").trim();
+    if (!sourceName) {
+      input.value = "";
+      input.dataset.sourceName = "";
+      input.dataset.displayName = "";
+      continue;
+    }
+    let translations = JSON.parse(input.dataset.translations || "{}");
+    let displayName = localizedTerm(group, sourceName, translations);
+    if (displayName === sourceName && sourceLanguage(sourceName) !== target) {
+      displayName = translatedNames.get(translationKey(target, sourceName));
+      if (!displayName) {
+        const result = await requestTranslations({ target, texts: [sourceName] });
+        displayName = result.translations?.[0];
+      }
+    }
+    if (language !== target || input.value !== currentValue) continue;
+    if (!displayName) continue;
+    translatedNames.set(translationKey(target, sourceName), displayName);
+    translations = { ...translations, [sourceLanguage(sourceName)]: sourceName, [target]: displayName };
+    input.dataset.sourceName = sourceName;
+    input.dataset.translations = JSON.stringify(translations);
+    input.dataset.displayName = displayName;
+    input.value = displayName;
+  }
+}
+
 function editorNameValue(input) {
   return input.value === input.dataset.displayName ? input.dataset.sourceName : input.value.trim();
 }
@@ -368,6 +405,10 @@ function setLanguage(nextLanguage) {
     $("dialogTitle").textContent = animal ? t("editTitle") : t("addTitle");
     $("dialogSubtitle").textContent = `${animal ? t("editFor") : t("createFor")} ${dayName(selectedDay)}`;
     refreshEditorNames();
+    void refreshEditorNamesForLanguage().catch(error => {
+      console.error("Could not translate custom editor names:", error);
+      showToast(t("translationError"));
+    });
     foodRows.querySelectorAll(".food-row").forEach(row => {
       const name = row.querySelector(".food-name");
       const quantity = row.querySelector(".food-qty-input");
@@ -464,13 +505,7 @@ async function requestNameTranslations() {
   try {
     for (let offset = 0; offset < missing.length; offset += 5) {
       const texts = missing.slice(offset, offset + 5);
-      const response = await fetch("/api/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ target, texts })
-      });
-      if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
-      const result = await response.json();
+      const result = await requestTranslations({ target, texts });
       if (!Array.isArray(result.translations) || result.translations.length !== texts.length ||
           result.translations.some(text => typeof text !== "string")) {
         throw new Error("Translation API returned an invalid response");
@@ -483,8 +518,45 @@ async function requestNameTranslations() {
     if (language === target) render();
   } catch (error) {
     console.error("Could not translate animal and food names:", error);
+    missing.forEach(name => translationAttempts.delete(translationKey(target, name)));
     showToast(languages[target].translationError);
   }
+}
+
+async function requestTranslations(payload) {
+  try {
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (response.ok) return await response.json();
+  } catch (error) {
+    console.warn("The app translation endpoint is unavailable; using the translation service directly:", error);
+  }
+
+  const targets = payload.targets || [payload.target];
+  const translationsByTarget = {};
+  for (const target of targets) {
+    translationsByTarget[target] = await Promise.all(payload.texts.map(async text => {
+      const source = sourceLanguage(text);
+      if (source === target) return text;
+      const url = new URL("https://api.mymemory.translated.net/get");
+      url.searchParams.set("q", text);
+      url.searchParams.set("langpair", `${source}|${target}`);
+      const response = await fetch(url, { signal: AbortSignal.timeout(7000) });
+      if (!response.ok) throw new Error(`Translation service returned ${response.status}`);
+      const result = await response.json();
+      const translated = result?.responseData?.translatedText;
+      if (Number(result?.responseStatus) !== 200 || typeof translated !== "string" || !translated.trim()) {
+        throw new Error("Translation service returned no translation");
+      }
+      const decoder = document.createElement("textarea");
+      decoder.innerHTML = translated;
+      return decoder.value;
+    }));
+  }
+  return payload.targets ? { translationsByTarget } : { translations: translationsByTarget[payload.target] };
 }
 
 async function translateNamesForStorage(entries) {
@@ -516,13 +588,7 @@ async function translateNamesForStorage(entries) {
   const translationsByName = new Map(names.map(name => [name, {}]));
   for (let offset = 0; offset < names.length; offset += 5) {
     const texts = names.slice(offset, offset + 5);
-    const response = await fetch("/api/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ targets: [...missingTargets], texts })
-    });
-    if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
-    const result = await response.json();
+    const result = await requestTranslations({ targets: [...missingTargets], texts });
     for (const target of missingTargets) {
       const translations = result.translationsByTarget?.[target];
       if (!Array.isArray(translations) || translations.length !== texts.length ||
