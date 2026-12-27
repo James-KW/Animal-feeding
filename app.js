@@ -29,7 +29,7 @@ const languages = {
     animalNames: {
       "red panda": "Red Panda", capuchin: "Capuchin", meerkat: "Meerkat", macaw: "Macaw",
       tortoise: "Tortoise", lemur: "Lemur", chimpanzee: "Chimpanzee", squirrel: "Squirrel",
-      baboon: "Baboon", "baboon(small)": "Baboon (small)", "baboon (small)": "Baboon (small)", vervet: "Vervet"
+      baboon: "Baboon", "baboon(small)": "Baboon (small)", "baboon (small)": "Baboon (small)", vervet: "Vervet", mona: "Mona"
     },
     foodNames: { "আপেল": "Apple", "নাশপাতি": "Pear", "বাঁশপাতা": "Bamboo leaves", "কলা": "Banana", "সেদ্ধ ডিম": "Boiled egg", "মিষ্টি আলু": "Sweet potato", "গাজর": "Carrot", "কুমড়ার বিচি": "Pumpkin seeds", "পেঁপে": "Papaya", "কাঠবাদাম": "Almonds", "শাকপাতা": "Leafy greens", "লেটুস পাতা": "Lettuce", "ক্যাকটাস": "Cactus", "ডিম": "Egg", "বিটরুট": "Beetroot", "পাতা": "Leaves", "আলু": "Potato", "শসা": "Cucumber", "আম": "Mango", mango: "Mango", mangoes: "Mangoes" }
   },
@@ -64,7 +64,7 @@ const languages = {
     animalNames: {
       "red panda": "লাল পান্ডা", capuchin: "কাপুচিন বানর", meerkat: "মিরক্যাট", macaw: "ম্যাকাও",
       tortoise: "কচ্ছপ", lemur: "লেমুর", chimpanzee: "শিম্পাঞ্জি", squirrel: "কাঠবিড়ালি",
-      baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর"
+      baboon: "বেবুন", "baboon(small)": "ছোট বেবুন", "baboon (small)": "ছোট বেবুন", vervet: "ভার্ভেট বানর", mona: "মোনা"
     },
     foodNames: {
       "আপেল": "আপেল", "নাশপাতি": "নাশপাতি", "বাঁশপাতা": "বাঁশপাতা", "কলা": "কলা", "সেদ্ধ ডিম": "সেদ্ধ ডিম", "মিষ্টি আলু": "মিষ্টি আলু", "গাজর": "গাজর", "কুমড়ার বিচি": "কুমড়ার বিচি", "পেঁপে": "পেঁপে", "কাঠবাদাম": "কাঠবাদাম", "শাকপাতা": "শাকপাতা", "লেটুস পাতা": "লেটুস পাতা", "ক্যাকটাস": "ক্যাকটাস", "ডিম": "ডিম", "বিটরুট": "বিটরুট", "পাতা": "পাতা", "আলু": "আলু", "শসা": "শসা",
@@ -106,7 +106,7 @@ const languages = {
     animalNames: {
       "red panda": "الباندا الحمراء", capuchin: "قرد الكبوشي", meerkat: "ميركات", macaw: "ببغاء المكاو",
       tortoise: "سلحفاة", lemur: "ليمور", chimpanzee: "شمبانزي", squirrel: "سنجاب",
-      baboon: "رباح", "baboon(small)": "رباح صغير", "baboon (small)": "رباح صغير", vervet: "قرد الفرفت"
+      baboon: "رباح", "baboon(small)": "رباح صغير", "baboon (small)": "رباح صغير", vervet: "قرد الفرفت", mona: "مونـا"
     },
     foodNames: {
       "আপেল": "تفاح", "নাশপাতি": "كمثرى", "বাঁশপাতা": "أوراق الخيزران", "কলা": "موز", "সেদ্ধ ডিম": "بيض مسلوق", "মিষ্টি আলু": "بطاطا حلوة", "গাজর": "جزر", "কুমড়ার বিচি": "بذور اليقطين", "পেঁপে": "بابايا", "কাঠবাদাম": "لوز", "শাকপাতা": "خضروات ورقية", "লেটুস পাতা": "خس", "ক্যাকটাস": "صبار", "ডিম": "بيض", "বিটরুট": "شمندر", "পাতা": "أوراق", "আলু": "بطاطس", "শসা": "خيار",
@@ -147,7 +147,7 @@ const languages = {
     animalNames: {
       "red panda": "लाल पांडा", capuchin: "कैपुचिन बंदर", meerkat: "मीरकैट", macaw: "मकाव",
       tortoise: "कछुआ", lemur: "लीमर", chimpanzee: "चिंपैंज़ी", squirrel: "गिलहरी",
-      baboon: "बबून", "baboon(small)": "छोटा बबून", "baboon (small)": "छोटा बबून", vervet: "वर्वेट बंदर"
+      baboon: "बबून", "baboon(small)": "छोटा बबून", "baboon (small)": "छोटा बबून", vervet: "वर्वेट बंदर", mona: "मोना"
     },
     foodNames: {
       "আপেল": "सेब", "নাশপাতি": "नाशपाती", "বাঁশপাতা": "बाँस के पत्ते", "কলা": "केला", "সেদ্ধ ডিম": "उबला अंडा", "মিষ্টি আলু": "शकरकंद", "গাজর": "गाजर", "কুমড়ার বিচি": "कद्दू के बीज", "পেঁপে": "पपीता", "কাঠবাদাম": "बादाम", "শাকপাতা": "हरी पत्तेदार सब्ज़ियाँ", "লেটুস পাতা": "सलाद पत्ता", "ক্যাকটাস": "कैक्टस", "ডিম": "अंडा", "বিটরুট": "चुकंदर", "পাতা": "पत्ते", "আলু": "आलू", "শসা": "खीरा",
