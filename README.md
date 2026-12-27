@@ -7,7 +7,7 @@ A responsive weekly feeding planner with English, Arabic, Bangla, and Hindi inte
 1. Create a Firebase project, add a Web app, and create a Realtime Database.
 2. Enable **Authentication → Email/Password** and create the admin user in **Authentication → Users**.
 3. In `app.js`, fill in `apiKey`, `authDomain`, `databaseURL`, `projectId`, and `appId` from the Firebase Web app settings. Set `adminEmail` to the exact email address of the admin account.
-4. In Firebase Realtime Database **Rules**, publish the contents of `database.rules.json` after replacing `admin@example.com` with the same admin email. The rules allow public reads so devices can view the plan, but only that authenticated email can write.
+4. In Firebase Realtime Database **Rules**, publish the contents of `database.rules.json`. The checked-in rules allow public reads, but only `jamesmr283@gmail.com` can write. If the admin email changes, update it in both `app.js` and `database.rules.json`.
 5. Host the site over HTTPS (for example, GitHub Pages). All devices opening the site will receive database changes in real time. Use the language selector to change the language on each device.
 
 The first admin edit creates the shared `feedingSchedule` data from the sample routines. Until Firebase is configured, the app shows sample data in read-only mode. Do not put service-account keys or other private credentials in the client; Firebase web-app configuration is public, and database rules enforce write access.
